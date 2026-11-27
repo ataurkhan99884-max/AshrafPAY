@@ -608,7 +608,7 @@
   </div>
 
   <script>
-    const WEB_APP_URL = ""; // আপনার Google Apps Script Web App URL দিন
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzH-GEmhOo4veSFFhPIl4mJPAY_nUA7w07UJGhZ4rVz3vfL3S9r-SXHx6eegLzf8JvOsg/exec"; // আপনার Google Apps Script Web App URL দিন
     const SESSION_KEY = "ashraf_admin_pin_session";
 
     let adminPin = localStorage.getItem(SESSION_KEY) || "";
@@ -869,7 +869,7 @@
     }
 
     async function loadAdminData(isInitial = false) {
-      if (!WEB_APP_URL || WEB_APP_URL === "") return false;
+      if (!WEB_APP_URL || WEB_APP_URL === "https://script.google.com/macros/s/AKfycbzH-GEmhOo4veSFFhPIl4mJPAY_nUA7w07UJGhZ4rVz3vfL3S9r-SXHx6eegLzf8JvOsg/exec") return false;
       try {
         const res = await fetch(`${WEB_APP_URL}?action=getAdminData&pin=${encodeURIComponent(adminPin)}`);
         const data = await res.json();
