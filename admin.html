@@ -3,22 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ashraf Auto Pay — Admin Panel</title>
+  <title>Ashraf Auto Pay — Premium Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --navy: #0f172a;
       --soft: #f1f5f9;
-      --primary: #4f46e5;
-      --primary-dark: #3730a3;
-      --success: #10b981;
-      --danger: #ef4444;
-      --warning: #f59e0b;
-      --text: #0f172a;
-      --muted: #64748b;
       --border: #e2e8f0;
+      --success: #059669;
+      --warning: #d97706;
+      --danger: #dc2626;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,76 +23,69 @@
     body {
       font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
       background: #f8fafc;
-      color: var(--text);
+      color: var(--navy);
       min-height: 100vh;
     }
 
-    /* Login Screen */
-    .login-screen {
+    .login-wrap {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #0f172a, #312e81);
+      background: linear-gradient(135deg, #061311, #0f2925);
       padding: 20px;
     }
 
-    .login-box {
+    .login-card {
       background: #fff;
       width: 100%;
-      max-width: 380px;
+      max-width: 370px;
       border-radius: 24px;
-      padding: 28px 24px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      padding: 28px 22px;
       text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
     }
 
-    .login-box h2 { font-size: 1.35rem; margin-bottom: 6px; }
-    .login-box p { font-size: 0.86rem; color: var(--muted); margin-bottom: 20px; }
-
-    .pin-input {
+    .pin-box {
       width: 100%;
-      padding: 13px 16px;
-      font-size: 1.1rem;
-      letter-spacing: 6px;
-      text-align: center;
+      padding: 13px;
       border-radius: 14px;
       border: 2px solid var(--border);
-      margin-bottom: 14px;
+      font-size: 1.15rem;
+      letter-spacing: 6px;
+      text-align: center;
+      margin: 14px 0;
     }
 
     .btn {
       border: none;
       border-radius: 12px;
-      padding: 10px 16px;
+      padding: 10px 14px;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     .btn:active { transform: scale(0.96); }
-    .btn-primary { background: var(--primary); color: #fff; width: 100%; padding: 13px; font-size: 0.95rem; }
-    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-main { background: linear-gradient(135deg, #0d9488, #047857); color: #fff; width: 100%; padding: 13px; font-size: 0.96rem; }
 
-    /* Topbar & Drawer */
-    .admin-shell { display: none; min-height: 100vh; flex-direction: column; }
+    .admin-app { display: none; min-height: 100vh; flex-direction: column; }
 
     .topbar {
-      background: linear-gradient(135deg, #1e1b4b, #4338ca);
+      background: linear-gradient(135deg, #09201c, #0f766e);
       color: #fff;
-      padding: 14px 20px;
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       position: sticky;
       top: 0;
-      z-index: 50;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.15);
+      z-index: 60;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
     }
 
-    .topbar-left { display: flex; align-items: center; gap: 12px; }
-
+    .top-left { display: flex; align-items: center; gap: 12px; }
     .icon-btn {
       background: rgba(255,255,255,0.14);
       border: none;
@@ -103,140 +93,108 @@
       width: 38px;
       height: 38px;
       border-radius: 11px;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       cursor: pointer;
       display: grid;
       place-items: center;
     }
 
-    .topbar-right { display: flex; align-items: center; gap: 8px; position: relative; }
+    .top-right { display: flex; gap: 8px; position: relative; }
 
-    .three-dot-menu {
+    .dot-menu {
       position: absolute;
       top: 46px;
       right: 0;
       background: #fff;
-      color: var(--text);
+      color: var(--navy);
       border-radius: 16px;
-      box-shadow: 0 15px 40px rgba(15, 23, 42, 0.22);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
       border: 1px solid var(--border);
-      width: 210px;
+      width: 215px;
       padding: 8px;
       display: none;
       flex-direction: column;
       gap: 4px;
-      z-index: 80;
+      z-index: 90;
     }
 
-    .three-dot-menu.show { display: flex; }
-
-    .three-dot-menu button {
-      background: transparent;
+    .dot-menu.show { display: flex; }
+    .dot-menu button {
+      background: none;
       border: none;
       text-align: left;
       padding: 10px 12px;
       border-radius: 10px;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.88rem;
       cursor: pointer;
-      color: var(--text);
+      color: var(--navy);
     }
-
-    .three-dot-menu button:hover { background: var(--soft); }
+    .dot-menu button:hover { background: var(--soft); }
 
     /* Drawer */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      display: none;
-      z-index: 90;
-    }
-
-    .drawer-backdrop.show { display: block; }
+    .drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; z-index: 100; }
+    .drawer-bg.show { display: block; }
 
     .drawer {
       position: fixed;
       top: 0;
-      left: -280px;
+      left: -275px;
       width: 270px;
       height: 100%;
       background: #fff;
-      z-index: 100;
+      z-index: 110;
       padding: 20px 14px;
-      transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 10px 0 35px rgba(0, 0, 0, 0.2);
+      transition: left 0.25s ease;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      box-shadow: 10px 0 30px rgba(0,0,0,0.2);
     }
 
     .drawer.open { left: 0; }
-
-    .drawer-title {
-      font-weight: 800;
-      font-size: 1.05rem;
-      padding: 8px 12px 16px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 6px;
-      color: var(--primary-dark);
-    }
-
-    .nav-item {
+    .drawer-head { font-weight: 800; font-size: 1.05rem; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 8px; color: var(--primary); }
+    .drawer-btn {
       border: none;
-      background: transparent;
+      background: none;
       padding: 11px 14px;
       border-radius: 12px;
       text-align: left;
       font-weight: 700;
       font-size: 0.9rem;
-      color: var(--text);
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      color: var(--navy);
     }
+    .drawer-btn:hover, .drawer-btn.active { background: #ecfdf5; color: var(--primary); }
 
-    .nav-item:hover, .nav-item.active {
-      background: #eef2ff;
-      color: var(--primary);
-    }
-
-    .container {
-      max-width: 1120px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 22px 16px 50px;
-    }
-
-    .section-panel { display: none; }
-    .section-panel.active { display: block; animation: fadeIn 0.25s ease; }
+    .content { max-width: 1120px; width: 100%; margin: 0 auto; padding: 20px 16px 50px; }
+    .tab-sec { display: none; }
+    .tab-sec.active { display: block; animation: fadeIn 0.22s ease; }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Stats & Filters */
-    .stats-grid {
+    .stats-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
-    .stat-card {
+    .stat-box {
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 16px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
     }
 
-    .stat-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
-    .stat-val { font-size: 1.45rem; font-weight: 800; margin-top: 6px; color: var(--primary-dark); }
+    .stat-box .lbl { font-size: 0.8rem; color: #64748b; font-weight: 700; }
+    .stat-box .num { font-size: 1.45rem; font-weight: 800; color: var(--primary); margin-top: 4px; }
 
-    .filter-bar {
+    .filter-card {
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -246,676 +204,527 @@
       gap: 10px;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .quick-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .pill-btn {
-      background: var(--soft);
+    .range-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .r-btn {
       border: 1px solid var(--border);
-      padding: 8px 13px;
+      background: var(--soft);
+      padding: 7px 12px;
       border-radius: 999px;
       font-weight: 700;
       font-size: 0.8rem;
       cursor: pointer;
     }
+    .r-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .pill-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .date-range { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.82rem; }
-    .date-range input {
-      padding: 7px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-family: inherit;
-    }
-
-    /* Table */
-    .card {
+    .card-box {
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 18px;
       margin-bottom: 18px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.03);
     }
 
-    .card h3 { font-size: 1.05rem; margin-bottom: 14px; }
-
-    .table-wrap { overflow-x: auto; }
+    .tbl-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; min-width: 720px; }
     th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.86rem; }
-    th { background: var(--soft); font-weight: 700; }
+    th { background: var(--soft); font-weight: 800; }
 
-    .badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      display: inline-block;
-    }
+    .pill-status { padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
+    .st-Approved, .st-Verified { background: #dcfce7; color: #166534; }
+    .st-Pending { background: #fef3c7; color: #92400e; }
+    .st-Rejected { background: #fee2e2; color: #991b1b; }
 
-    .badge-Verified, .badge-Approved { background: #dcfce7; color: #166534; }
-    .badge-Pending { background: #fef3c7; color: #92400e; }
-    .badge-Rejected { background: #fee2e2; color: #991b1b; }
+    .act-group { display: flex; gap: 6px; }
+    .b-app { background: var(--success); color: #fff; padding: 6px 10px; font-size: 0.78rem; }
+    .b-rej { background: var(--warning); color: #fff; padding: 6px 10px; font-size: 0.78rem; }
+    .b-del { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 0.78rem; }
 
-    .action-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-    .btn-approve { background: #10b981; color: #fff; padding: 6px 10px; font-size: 0.78rem; }
-    .btn-reject { background: #f59e0b; color: #fff; padding: 6px 10px; font-size: 0.78rem; }
-    .btn-delete { background: #ef4444; color: #fff; padding: 6px 10px; font-size: 0.78rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .inp-group label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
+    .inp-group input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border); font-family: inherit; }
 
     /* Calculator */
-    .calc-box {
-      max-width: 340px;
-      background: #0f172a;
-      color: #fff;
-      border-radius: 24px;
-      padding: 18px;
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
-    }
-
-    .calc-screen {
-      background: #1e293b;
-      padding: 14px;
-      border-radius: 14px;
-      text-align: right;
-      font-size: 1.6rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-      overflow-x: auto;
-    }
-
-    .calc-keys {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-
-    .calc-key {
-      padding: 13px;
-      border: none;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      background: #334155;
-      color: #fff;
-    }
-
-    .calc-key.op { background: #4f46e5; }
-    .calc-key.eq { background: #10b981; }
-    .calc-key.clr { background: #ef4444; }
-
-    /* Form Grid */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
-    .field input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      font-family: inherit;
-    }
+    .calc-panel { max-width: 330px; background: #09201c; color: #fff; border-radius: 22px; padding: 16px; }
+    .calc-disp { background: #133630; padding: 14px; border-radius: 12px; text-align: right; font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; overflow-x: auto; }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .c-key { padding: 12px; border: none; border-radius: 10px; font-weight: 800; font-size: 1rem; cursor: pointer; background: #1c4a42; color: #fff; }
+    .c-key.op { background: #0d9488; }
+    .c-key.eq { background: #10b981; }
+    .c-key.cl { background: #dc2626; }
 
     /* Animated Approve Popup */
-    .approve-toast {
+    .approve-anim-popup {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: linear-gradient(135deg, #10b981, #059669);
+      background: linear-gradient(135deg, #059669, #10b981);
       color: #fff;
       padding: 16px 22px;
       border-radius: 18px;
-      box-shadow: 0 16px 40px rgba(16, 185, 129, 0.4);
       font-weight: 800;
-      font-size: 0.95rem;
+      box-shadow: 0 18px 40px rgba(5, 150, 105, 0.4);
       display: none;
       align-items: center;
       gap: 10px;
       z-index: 2000;
-      animation: bouncePop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: popUpBounce 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .approve-toast.show { display: flex; }
+    .approve-anim-popup.show { display: flex; }
 
-    @keyframes bouncePop {
-      from { opacity: 0; transform: translateY(25px) scale(0.8); }
+    @keyframes popUpBounce {
+      from { opacity: 0; transform: translateY(20px) scale(0.82); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
   </style>
 </head>
 <body>
-  <!-- Login Screen -->
-  <div class="login-screen" id="loginScreen">
-    <div class="login-box">
-      <h2>🔐 অ্যাডমিন লগইন</h2>
-      <p>একবার পিন দিলে সেশন সেভ থাকবে (বারবার পিন চাওয়া হবে না)</p>
-      <input type="password" id="pinInput" class="pin-input" placeholder="••••••" maxlength="10" />
-      <button class="btn btn-primary" onclick="loginAdmin()">লগইন করুন</button>
-      <div id="loginError" style="color:#ef4444;font-size:0.84rem;margin-top:10px;"></div>
+  <!-- Login -->
+  <div class="login-wrap" id="loginWrap">
+    <div class="login-card">
+      <h2 style="margin-bottom:6px;">🔐 অ্যাডমিন লগইন</h2>
+      <p style="font-size:0.86rem;color:#64748b;">একবার লগইন করলে বারবার পিন চাওয়া হবে না</p>
+      <input type="password" id="pinField" class="pin-box" placeholder="••••••" maxlength="12" />
+      <button class="btn btn-main" onclick="doLogin()">লগইন করুন</button>
+      <div id="loginErr" style="color:#dc2626;font-size:0.84rem;margin-top:10px;"></div>
     </div>
   </div>
 
-  <!-- Drawer & Backdrop -->
-  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+  <!-- Drawer -->
+  <div class="drawer-bg" id="drawerBg" onclick="openDrawer(false)"></div>
   <aside class="drawer" id="drawer">
-    <div class="drawer-title">⚡ Ashraf Auto Pay Admin</div>
-    <button class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 ড্যাশবোর্ড ও রিপোর্ট</button>
-    <button class="nav-item" data-tab="submissions" onclick="switchTab('submissions')">💳 পেমেন্ট সাবমিশন</button>
-    <button class="nav-item" data-tab="tools" onclick="switchTab('tools')">🧮 আর্নিং ও ক্যালকুলেটর</button>
-    <button class="nav-item" data-tab="methods" onclick="switchTab('methods')">🏦 পেমেন্ট মেথড</button>
-    <button class="nav-item" data-tab="settings" onclick="switchTab('settings')">⚙️ সেটিংস ও টেলিগ্রাম</button>
-    <button class="nav-item" style="margin-top:auto;color:#ef4444;" onclick="logoutAdmin()">🚪 লগআউট</button>
+    <div class="drawer-head">⚡ Ashraf Auto Pay Admin</div>
+    <button class="drawer-btn active" data-tab="overview" onclick="goTab('overview')">📊 ড্যাশবোর্ড ও আয়</button>
+    <button class="drawer-btn" data-tab="orders" onclick="goTab('orders')">💳 সাবমিশন (Approve/Reject/Delete)</button>
+    <button class="drawer-btn" data-tab="calc" onclick="goTab('calc')">🧮 ক্যালকুলেটর</button>
+    <button class="drawer-btn" data-tab="methods" onclick="goTab('methods')">🏦 পেমেন্ট মেথড</button>
+    <button class="drawer-btn" data-tab="settings" onclick="goTab('settings')">⚙️ সেটিংস ও টেলিগ্রাম</button>
+    <button class="drawer-btn" style="margin-top:auto;color:#dc2626;" onclick="doLogout()">🚪 লগআউট</button>
   </aside>
 
-  <!-- Main Admin Shell -->
-  <div class="admin-shell" id="adminShell">
+  <!-- Main Shell -->
+  <div class="admin-app" id="adminApp">
     <header class="topbar">
-      <div class="topbar-left">
-        <button class="icon-btn" onclick="toggleDrawer(true)">☰</button>
+      <div class="top-left">
+        <button class="icon-btn" onclick="openDrawer(true)">☰</button>
         <strong>অ্যাডমিন প্যানেল</strong>
       </div>
-      <div class="topbar-right">
-        <button class="icon-btn" onclick="loadAdminData()" title="Refresh">↻</button>
-        <button class="icon-btn" onclick="toggleThreeDot(event)" title="More">⋮</button>
-        <div class="three-dot-menu" id="threeDotMenu">
-          <button onclick="switchTab('dashboard');toggleThreeDot()">📊 ড্যাশবোর্ড</button>
-          <button onclick="switchTab('submissions');toggleThreeDot()">💳 সাবমিশন ম্যানেজ</button>
-          <button onclick="switchTab('tools');toggleThreeDot()">🧮 ক্যালকুলেটর</button>
-          <button onclick="switchTab('settings');toggleThreeDot()">✈️ টেলিগ্রাম লিংক পরিবর্তন</button>
-          <button onclick="logoutAdmin()" style="color:#ef4444;">🚪 লগআউট</button>
+      <div class="top-right">
+        <button class="icon-btn" onclick="fetchAll()" title="Refresh">↻</button>
+        <button class="icon-btn" onclick="toggleDots(event)" title="More">⋮</button>
+        <div class="dot-menu" id="dotMenu">
+          <button onclick="goTab('overview');toggleDots()">📊 ড্যাশবোর্ড</button>
+          <button onclick="goTab('orders');toggleDots()">💳 সাবমিশন ম্যানেজ</button>
+          <button onclick="goTab('calc');toggleDots()">🧮 ক্যালকুলেটর</button>
+          <button onclick="goTab('settings');toggleDots()">✈️ টেলিগ্রাম লিংক সেট করুন</button>
+          <button onclick="doLogout()" style="color:#dc2626;">🚪 লগআউট</button>
         </div>
       </div>
     </header>
 
-    <div class="container">
-      <!-- Filter Bar for Earnings -->
-      <div class="filter-bar">
-        <div class="quick-pills">
-          <button class="pill-btn active" id="pillToday" onclick="setRangePreset('today')">Today</button>
-          <button class="pill-btn" id="pillWeek" onclick="setRangePreset('week')">This Week</button>
-          <button class="pill-btn" id="pillMonth" onclick="setRangePreset('month')">This Month</button>
-          <button class="pill-btn" id="pillYear" onclick="setRangePreset('year')">This Year</button>
-          <button class="pill-btn" id="pillAll" onclick="setRangePreset('all')">All Time</button>
+    <main class="content">
+      <div class="filter-card">
+        <div class="range-btns">
+          <button class="r-btn active" id="r-all" onclick="pickRange('all')">All</button>
+          <button class="r-btn" id="r-today" onclick="pickRange('today')">Today</button>
+          <button class="r-btn" id="r-week" onclick="pickRange('week')">This Week</button>
+          <button class="r-btn" id="r-month" onclick="pickRange('month')">This Month</button>
+          <button class="r-btn" id="r-year" onclick="pickRange('year')">This Year</button>
         </div>
-        <div class="date-range">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:0.84rem;">
           <span>থেকে:</span>
-          <input type="date" id="fromDate" onchange="renderEarningsAndTable()" />
+          <input type="date" id="dFrom" onchange="renderDashboard()" style="padding:6px 10px;border-radius:10px;border:1px solid #cbd5e1;" />
           <span>পর্যন্ত:</span>
-          <input type="date" id="toDate" onchange="renderEarningsAndTable()" />
+          <input type="date" id="dTo" onchange="renderDashboard()" style="padding:6px 10px;border-radius:10px;border:1px solid #cbd5e1;" />
         </div>
       </div>
 
-      <!-- Tab 1: Dashboard -->
-      <section class="section-panel active" id="panel-dashboard">
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-label">আজকের আয় (Today)</div>
-            <div class="stat-val" id="statToday">৳0</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">এই সপ্তাহ (This Week)</div>
-            <div class="stat-val" id="statWeek">৳0</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">এই মাস (This Month)</div>
-            <div class="stat-val" id="statMonth">৳0</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">এই বছর (This Year)</div>
-            <div class="stat-val" id="statYear">৳0</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">নির্বাচিত সময়ের আয়</div>
-            <div class="stat-val" id="statFiltered">৳0</div>
-          </div>
+      <!-- Tab 1: Overview -->
+      <section class="tab-sec active" id="sec-overview">
+        <div class="stats-row">
+          <div class="stat-box"><div class="lbl">Today Earning</div><div class="num" id="sToday">৳0</div></div>
+          <div class="stat-box"><div class="lbl">This Week</div><div class="num" id="sWeek">৳0</div></div>
+          <div class="stat-box"><div class="lbl">This Month</div><div class="num" id="sMonth">৳0</div></div>
+          <div class="stat-box"><div class="lbl">This Year</div><div class="num" id="sYear">৳0</div></div>
+          <div class="stat-box"><div class="lbl">Selected Range</div><div class="num" id="sRange">৳0</div></div>
         </div>
 
-        <div class="card">
-          <h3>সাম্প্রতিক সাবমিশনসমূহ</h3>
-          <div class="table-wrap">
+        <div class="card-box">
+          <h3 style="margin-bottom:12px;">সাম্প্রতিক সাবমিশন</h3>
+          <div class="tbl-wrap">
             <table>
               <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>সময়</th>
-                  <th>মেথড</th>
-                  <th>পরিমাণ</th>
-                  <th>TrxID</th>
-                  <th>স্ট্যাটাস</th>
-                  <th>অ্যাকশন</th>
-                </tr>
+                <tr><th>ID</th><th>সময়</th><th>মেথড</th><th>পরিমাণ</th><th>TrxID</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr>
               </thead>
-              <tbody id="submissionsBody"></tbody>
+              <tbody id="tblRecent"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- Tab 2: Submissions -->
-      <section class="section-panel" id="panel-submissions">
-        <div class="card">
-          <h3>সকল পেমেন্ট সাবমিশন (Approve / Reject / Delete)</h3>
-          <div class="table-wrap">
+      <!-- Tab 2: Orders -->
+      <section class="tab-sec" id="sec-orders">
+        <div class="card-box">
+          <h3 style="margin-bottom:12px;">সকল সাবমিশন (Approve / Reject / Delete)</h3>
+          <div class="tbl-wrap">
             <table>
               <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>সময়</th>
-                  <th>মেথড</th>
-                  <th>পরিমাণ</th>
-                  <th>TrxID</th>
-                  <th>স্ট্যাটাস</th>
-                  <th>অ্যাকশন</th>
-                </tr>
+                <tr><th>ID</th><th>সময়</th><th>মেথড</th><th>পরিমাণ</th><th>TrxID</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr>
               </thead>
-              <tbody id="submissionsBodyFull"></tbody>
+              <tbody id="tblAll"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- Tab 3: Calculator & Earnings -->
-      <section class="section-panel" id="panel-tools">
-        <div class="card">
-          <h3>🧮 ক্যালকুলেটর (হিসাব-নিকাশ)</h3>
-          <div class="calc-box">
-            <div class="calc-screen" id="calcScreen">0</div>
-            <div class="calc-keys">
-              <button class="calc-key clr" onclick="calcClear()">C</button>
-              <button class="calc-key op" onclick="calcPress('/')">÷</button>
-              <button class="calc-key op" onclick="calcPress('*')">×</button>
-              <button class="calc-key op" onclick="calcBack()">⌫</button>
-
-              <button class="calc-key" onclick="calcPress('7')">7</button>
-              <button class="calc-key" onclick="calcPress('8')">8</button>
-              <button class="calc-key" onclick="calcPress('9')">9</button>
-              <button class="calc-key op" onclick="calcPress('-')">−</button>
-
-              <button class="calc-key" onclick="calcPress('4')">4</button>
-              <button class="calc-key" onclick="calcPress('5')">5</button>
-              <button class="calc-key" onclick="calcPress('6')">6</button>
-              <button class="calc-key op" onclick="calcPress('+')">+</button>
-
-              <button class="calc-key" onclick="calcPress('1')">1</button>
-              <button class="calc-key" onclick="calcPress('2')">2</button>
-              <button class="calc-key" onclick="calcPress('3')">3</button>
-              <button class="calc-key eq" onclick="calcEquals()">=</button>
-
-              <button class="calc-key" style="grid-column: span 2;" onclick="calcPress('0')">0</button>
-              <button class="calc-key" onclick="calcPress('.')">.</button>
-              <button class="calc-key op" onclick="calcPress('%')">%</button>
+      <!-- Tab 3: Calculator -->
+      <section class="tab-sec" id="sec-calc">
+        <div class="card-box">
+          <h3 style="margin-bottom:12px;">🧮 হিসাব ক্যালকুলেটর</h3>
+          <div class="calc-panel">
+            <div class="calc-disp" id="calcDisp">0</div>
+            <div class="calc-grid">
+              <button class="c-key cl" onclick="cClr()">C</button>
+              <button class="c-key op" onclick="cAdd('/')">÷</button>
+              <button class="c-key op" onclick="cAdd('*')">×</button>
+              <button class="c-key op" onclick="cBack()">⌫</button>
+              <button class="c-key" onclick="cAdd('7')">7</button>
+              <button class="c-key" onclick="cAdd('8')">8</button>
+              <button class="c-key" onclick="cAdd('9')">9</button>
+              <button class="c-key op" onclick="cAdd('-')">−</button>
+              <button class="c-key" onclick="cAdd('4')">4</button>
+              <button class="c-key" onclick="cAdd('5')">5</button>
+              <button class="c-key" onclick="cAdd('6')">6</button>
+              <button class="c-key op" onclick="cAdd('+')">+</button>
+              <button class="c-key" onclick="cAdd('1')">1</button>
+              <button class="c-key" onclick="cAdd('2')">2</button>
+              <button class="c-key" onclick="cAdd('3')">3</button>
+              <button class="c-key eq" onclick="cEq()">=</button>
+              <button class="c-key" style="grid-column:span 2;" onclick="cAdd('0')">0</button>
+              <button class="c-key" onclick="cAdd('.')">.</button>
+              <button class="c-key op" onclick="cAdd('%')">%</button>
             </div>
           </div>
         </div>
       </section>
 
       <!-- Tab 4: Methods -->
-      <section class="section-panel" id="panel-methods">
-        <div class="card">
-          <h3>নতুন পেমেন্ট মেথড যুক্ত / আপডেট করুন</h3>
-          <div class="form-grid">
-            <div class="field"><label>নাম (যেমন: bKash)</label><input id="mName" /></div>
-            <div class="field"><label>লোগো URL</label><input id="mLogo" /></div>
-            <div class="field"><label>নম্বর / Pay ID</label><input id="mNumber" /></div>
-            <div class="field"><label>টাইপ (Send Money)</label><input id="mType" value="Send Money" /></div>
-            <div class="field"><label>App Scheme (bkash://)</label><input id="mAppUrl" value="bkash://" /></div>
+      <section class="tab-sec" id="sec-methods">
+        <div class="card-box">
+          <h3 style="margin-bottom:12px;">নতুন পেমেন্ট মেথড যুক্ত করুন</h3>
+          <div class="grid-2">
+            <div class="inp-group"><label>নাম (যেমন: bKash)</label><input id="mName" /></div>
+            <div class="inp-group"><label>লোগো URL</label><input id="mLogo" /></div>
+            <div class="inp-group"><label>নম্বর / Pay ID</label><input id="mNumber" /></div>
+            <div class="inp-group"><label>টাইপ (Send Money)</label><input id="mType" value="Send Money" /></div>
+            <div class="inp-group"><label>App URL (bkash://)</label><input id="mApp" value="bkash://" /></div>
           </div>
-          <button class="btn" style="background:var(--primary);color:#fff;" onclick="saveMethod()">মেথড সেভ করুন</button>
+          <button class="btn" style="background:var(--primary);color:#fff;" onclick="addMethod()">মেথড সেভ করুন</button>
         </div>
-
-        <div class="card">
-          <h3>বর্তমান মেথডসমূহ</h3>
-          <div id="methodsList"></div>
+        <div class="card-box">
+          <h3 style="margin-bottom:10px;">মেথড তালিকা</h3>
+          <div id="mListBox"></div>
         </div>
       </section>
 
-      <!-- Tab 5: Settings & Telegram -->
-      <section class="section-panel" id="panel-settings">
-        <div class="card">
-          <h3>⚙️ সাইট সেটিংস ও টেলিগ্রাম অ্যাকাউন্ট</h3>
-          <div class="form-grid">
-            <div class="field"><label>সাইটের নাম</label><input id="sTitle" /></div>
-            <div class="field"><label>সর্বনিম্ন টাকা (Min)</label><input type="number" id="sMin" /></div>
-            <div class="field"><label>সর্বোচ্চ টাকা (Max)</label><input type="number" id="sMax" /></div>
-            <div class="field"><label>চার্জ (%)</label><input type="number" step="any" id="sCharge" /></div>
-            <div class="field" style="grid-column: span 2;">
-              <label>টেলিগ্রাম অ্যাকাউন্ট লিংক (যেমন: https://t.me/ashraf_developer)</label>
-              <input id="sTelegram" placeholder="https://t.me/your_username" />
+      <!-- Tab 5: Settings -->
+      <section class="tab-sec" id="sec-settings">
+        <div class="card-box">
+          <h3 style="margin-bottom:12px;">⚙️ সেটিংস ও টেলিগ্রাম অ্যাকাউন্ট</h3>
+          <div class="grid-2">
+            <div class="inp-group"><label>সাইটের নাম</label><input id="sTitle" /></div>
+            <div class="inp-group"><label>Min Amount</label><input type="number" id="sMin" /></div>
+            <div class="inp-group"><label>Max Amount</label><input type="number" id="sMax" /></div>
+            <div class="inp-group"><label>Charge (%)</label><input type="number" step="any" id="sCharge" /></div>
+            <div class="inp-group" style="grid-column:span 2;">
+              <label>টেলিগ্রাম অ্যাকাউন্ট লিংক (Contact Us বাটনে কাজ করবে)</label>
+              <input id="sTg" placeholder="https://t.me/ashraf_developer" />
             </div>
           </div>
-          <button class="btn" style="background:var(--success);color:#fff;" onclick="saveSettings()">সেটিংস সেভ করুন</button>
+          <button class="btn" style="background:var(--success);color:#fff;" onclick="saveCfg()">সেটিংস সেভ করুন</button>
         </div>
       </section>
-    </div>
+    </main>
   </div>
 
-  <!-- Animated Approve Popup -->
-  <div class="approve-toast" id="approveToast">
+  <div class="approve-anim-popup" id="appPopup">
     <span>🎉</span>
-    <span id="approveToastText">সুন্দরভাবে Approve হয়েছে!</span>
+    <span id="appPopupText">সুন্দরভাবে Approve হয়েছে!</span>
   </div>
 
   <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzH-GEmhOo4veSFFhPIl4mJPAY_nUA7w07UJGhZ4rVz3vfL3S9r-SXHx6eegLzf8JvOsg/exec"; // আপনার Google Apps Script Web App URL দিন
-    const SESSION_KEY = "ashraf_admin_pin_session";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyScigHxVUeVn2C5E5GM2tySe8ESdo4Hkz85EL0QGWG6rQaQP7RP366dkh4za0W8kVA6w/exec"; // আপনার Google Apps Script Web App URL বসান
+    const PIN_STORAGE_KEY = "ashraf_admin_session_pin";
 
-    let adminPin = localStorage.getItem(SESSION_KEY) || "";
-    let adminData = { settings: {}, methods: [], submissions: [] };
-    let rangePreset = "all";
+    let pin = localStorage.getItem(PIN_STORAGE_KEY) || "";
+    let state = { settings: {}, methods: [], submissions: [] };
 
-    function showApprovePopup(msg = "পেমেন্টটি সুন্দরভাবে Approve হয়েছে!") {
-      const el = document.getElementById("approveToast");
-      document.getElementById("approveToastText").textContent = msg;
+    function triggerApproveAnim(msg) {
+      const el = document.getElementById("appPopup");
+      document.getElementById("appPopupText").textContent = msg;
       el.classList.add("show");
       setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    async function loginAdmin() {
-      const pin = document.getElementById("pinInput").value.trim();
-      const errEl = document.getElementById("loginError");
-      if (!pin) {
-        errEl.textContent = "পিন লিখুন!";
-        return;
-      }
-      adminPin = pin;
-      const ok = await loadAdminData(true);
+    async function doLogin() {
+      const p = document.getElementById("pinField").value.trim();
+      const err = document.getElementById("loginErr");
+      if (!p) { err.textContent = "পিন দিন!"; return; }
+      pin = p;
+      const ok = await fetchAll();
       if (ok) {
-        localStorage.setItem(SESSION_KEY, adminPin);
-        document.getElementById("loginScreen").style.display = "none";
-        document.getElementById("adminShell").style.display = "flex";
+        localStorage.setItem(PIN_STORAGE_KEY, pin);
+        document.getElementById("loginWrap").style.display = "none";
+        document.getElementById("adminApp").style.display = "flex";
       } else {
-        adminPin = "";
-        errEl.textContent = "ভুল পিন অথবা সার্ভার সমস্যা!";
+        pin = "";
+        err.textContent = "ভুল পিন অথবা সার্ভার সমস্যা!";
       }
     }
 
-    function logoutAdmin() {
-      localStorage.removeItem(SESSION_KEY);
-      adminPin = "";
+    function doLogout() {
+      localStorage.removeItem(PIN_STORAGE_KEY);
+      pin = "";
       location.reload();
     }
 
-    function toggleDrawer(open) {
-      document.getElementById("drawer").classList.toggle("open", open);
-      document.getElementById("drawerBackdrop").classList.toggle("show", open);
+    function openDrawer(v) {
+      document.getElementById("drawer").classList.toggle("open", v);
+      document.getElementById("drawerBg").classList.toggle("show", v);
     }
 
-    function toggleThreeDot(e) {
+    function toggleDots(e) {
       if (e) e.stopPropagation();
-      document.getElementById("threeDotMenu").classList.toggle("show");
+      document.getElementById("dotMenu").classList.toggle("show");
     }
 
-    document.addEventListener("click", () => {
-      document.getElementById("threeDotMenu")?.classList.remove("show");
-    });
+    document.addEventListener("click", () => document.getElementById("dotMenu")?.classList.remove("show"));
 
-    function switchTab(tabName) {
-      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
-      document.querySelectorAll(".section-panel").forEach(p => p.classList.toggle("active", p.id === `panel-${tabName}`));
-      toggleDrawer(false);
+    function goTab(t) {
+      document.querySelectorAll(".drawer-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+      document.querySelectorAll(".tab-sec").forEach(s => s.classList.toggle("active", s.id === `sec-${t}`));
+      openDrawer(false);
     }
 
-    function parseSheetDate(str) {
+    function parseDt(str) {
       if (!str) return null;
-      // Format: DD/MM/YYYY, HH:mm:ss or ISO
       const parts = String(str).split(",")[0].trim().split("/");
-      if (parts.length === 3) {
-        const d = parseInt(parts[0], 10);
-        const m = parseInt(parts[1], 10) - 1;
-        const y = parseInt(parts[2], 10);
-        return new Date(y, m, d);
-      }
-      const dt = new Date(str);
-      return isNaN(dt.getTime()) ? null : dt;
+      if (parts.length === 3) return new Date(parseInt(parts[2], 10), parseInt(parts[1], 10) - 1, parseInt(parts[0], 10));
+      const d = new Date(str);
+      return isNaN(d.getTime()) ? null : d;
     }
 
-    function setRangePreset(preset) {
-      rangePreset = preset;
-      ["today", "week", "month", "year", "all"].forEach(k => {
-        const btn = document.getElementById("pill" + k[0].toUpperCase() + k.slice(1));
-        if (btn) btn.classList.toggle("active", k === preset);
+    function pickRange(r) {
+      ["all", "today", "week", "month", "year"].forEach(k => {
+        document.getElementById(`r-${k}`)?.classList.toggle("active", k === r);
       });
-
       const now = new Date();
-      const pad = n => String(n).padStart(2, "0");
-      const fmt = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      const p = n => String(n).padStart(2, "0");
+      const f = d => `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 
-      if (preset === "today") {
-        document.getElementById("fromDate").value = fmt(now);
-        document.getElementById("toDate").value = fmt(now);
-      } else if (preset === "week") {
-        const wStart = new Date(now);
-        wStart.setDate(now.getDate() - 6);
-        document.getElementById("fromDate").value = fmt(wStart);
-        document.getElementById("toDate").value = fmt(now);
-      } else if (preset === "month") {
-        document.getElementById("fromDate").value = fmt(new Date(now.getFullYear(), now.getMonth(), 1));
-        document.getElementById("toDate").value = fmt(now);
-      } else if (preset === "year") {
-        document.getElementById("fromDate").value = fmt(new Date(now.getFullYear(), 0, 1));
-        document.getElementById("toDate").value = fmt(now);
+      if (r === "today") {
+        document.getElementById("dFrom").value = f(now);
+        document.getElementById("dTo").value = f(now);
+      } else if (r === "week") {
+        const w = new Date(now); w.setDate(now.getDate() - 6);
+        document.getElementById("dFrom").value = f(w); document.getElementById("dTo").value = f(now);
+      } else if (r === "month") {
+        document.getElementById("dFrom").value = f(new Date(now.getFullYear(), now.getMonth(), 1));
+        document.getElementById("dTo").value = f(now);
+      } else if (r === "year") {
+        document.getElementById("dFrom").value = f(new Date(now.getFullYear(), 0, 1));
+        document.getElementById("dTo").value = f(now);
       } else {
-        document.getElementById("fromDate").value = "";
-        document.getElementById("toDate").value = "";
+        document.getElementById("dFrom").value = ""; document.getElementById("dTo").value = "";
       }
-      renderEarningsAndTable();
+      renderDashboard();
     }
 
-    function renderEarningsAndTable() {
-      const subs = adminData.submissions || [];
+    function renderDashboard() {
+      const subs = state.submissions || [];
       const now = new Date();
-      const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const startOfWeek = new Date(now);
-      startOfWeek.setDate(now.getDate() - 6);
-      startOfWeek.setHours(0, 0, 0, 0);
-      const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-      const startOfYear = new Date(now.getFullYear(), 0, 1);
+      const day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const wk0 = new Date(now); wk0.setDate(now.getDate() - 6); wk0.setHours(0, 0, 0, 0);
+      const mo0 = new Date(now.getFullYear(), now.getMonth(), 1);
+      const yr0 = new Date(now.getFullYear(), 0, 1);
 
-      let todaySum = 0, weekSum = 0, monthSum = 0, yearSum = 0, filteredSum = 0;
+      let tSum = 0, wSum = 0, mSum = 0, ySum = 0, rSum = 0;
 
-      const fromVal = document.getElementById("fromDate").value;
-      const toVal = document.getElementById("toDate").value;
-      const fromDt = fromVal ? new Date(fromVal + "T00:00:00") : null;
-      const toDt = toVal ? new Date(toVal + "T23:59:59") : null;
+      const df = document.getElementById("dFrom").value ? new Date(document.getElementById("dFrom").value + "T00:00:00") : null;
+      const dt = document.getElementById("dTo").value ? new Date(document.getElementById("dTo").value + "T23:59:59") : null;
 
       subs.forEach(item => {
         const amt = parseFloat(item.totalAmount) || 0;
-        const isCounted = item.status === "Verified" || item.status === "Approved";
-        const dt = parseSheetDate(item.time);
-
-        if (isCounted && dt) {
-          if (dt >= startOfDay) todaySum += amt;
-          if (dt >= startOfWeek) weekSum += amt;
-          if (dt >= startOfMonth) monthSum += amt;
-          if (dt >= startOfYear) yearSum += amt;
-
-          const afterFrom = !fromDt || dt >= fromDt;
-          const beforeTo = !toDt || dt <= toDt;
-          if (afterFrom && beforeTo) filteredSum += amt;
+        const ok = item.status === "Verified" || item.status === "Approved";
+        const d = parseDt(item.time);
+        if (ok && d) {
+          if (d >= day0) tSum += amt;
+          if (d >= wk0) wSum += amt;
+          if (d >= mo0) mSum += amt;
+          if (d >= yr0) ySum += amt;
+          if ((!df || d >= df) && (!dt || d <= dt)) rSum += amt;
         }
       });
 
-      document.getElementById("statToday").textContent = `৳${todaySum.toFixed(0)}`;
-      document.getElementById("statWeek").textContent = `৳${weekSum.toFixed(0)}`;
-      document.getElementById("statMonth").textContent = `৳${monthSum.toFixed(0)}`;
-      document.getElementById("statYear").textContent = `৳${yearSum.toFixed(0)}`;
-      document.getElementById("statFiltered").textContent = `৳${filteredSum.toFixed(0)}`;
+      document.getElementById("sToday").textContent = `৳${tSum.toFixed(0)}`;
+      document.getElementById("sWeek").textContent = `৳${wSum.toFixed(0)}`;
+      document.getElementById("sMonth").textContent = `৳${mSum.toFixed(0)}`;
+      document.getElementById("sYear").textContent = `৳${ySum.toFixed(0)}`;
+      document.getElementById("sRange").textContent = `৳${rSum.toFixed(0)}`;
 
-      const filteredRows = subs.filter(item => {
-        const dt = parseSheetDate(item.time);
-        if (!dt) return true;
-        const afterFrom = !fromDt || dt >= fromDt;
-        const beforeTo = !toDt || dt <= toDt;
-        return afterFrom && beforeTo;
+      const filtered = subs.filter(item => {
+        const d = parseDt(item.time);
+        if (!d) return true;
+        return (!df || d >= df) && (!dt || d <= dt);
       });
 
-      const buildRows = (list) => list.map(row => `
+      const mkRows = arr => arr.map(r => `
         <tr>
-          <td>${row.id}</td>
-          <td>${row.time}</td>
-          <td>${row.method}</td>
-          <td><strong>৳${row.totalAmount}</strong></td>
-          <td><code>${row.trxId}</code></td>
-          <td><span class="badge badge-${row.status}">${row.status}</span></td>
+          <td>${r.id}</td>
+          <td>${r.time}</td>
+          <td>${r.method}</td>
+          <td><strong>৳${r.totalAmount}</strong></td>
+          <td><code>${r.trxId}</code></td>
+          <td><span class="pill-status st-${r.status}">${r.status}</span></td>
           <td>
-            <div class="action-btns">
-              <button class="btn btn-approve" onclick="updateSubStatus('${row.id}', 'Approved')">Approve</button>
-              <button class="btn btn-reject" onclick="updateSubStatus('${row.id}', 'Rejected')">Reject</button>
-              <button class="btn btn-delete" onclick="deleteSub('${row.id}')">Delete</button>
+            <div class="act-group">
+              <button class="btn b-app" onclick="setSubStatus('${r.id}','Approved')">Approve</button>
+              <button class="btn b-rej" onclick="setSubStatus('${r.id}','Rejected')">Reject</button>
+              <button class="btn b-del" onclick="delSub('${r.id}')">Delete</button>
             </div>
           </td>
         </tr>
-      `).join("") || `<tr><td colspan="7" style="text-align:center;color:#64748b;">কোনো ডাটা পাওয়া যায়নি</td></tr>`;
+      `).join("") || `<tr><td colspan="7" style="text-align:center;color:#64748b;">কোনো ডাটা নেই</td></tr>`;
 
-      document.getElementById("submissionsBody").innerHTML = buildRows(filteredRows.slice(0, 15));
-      document.getElementById("submissionsBodyFull").innerHTML = buildRows(filteredRows);
+      document.getElementById("tblRecent").innerHTML = mkRows(filtered.slice(0, 15));
+      document.getElementById("tblAll").innerHTML = mkRows(filtered);
     }
 
-    async function updateSubStatus(id, status) {
+    async function setSubStatus(id, status) {
       const res = await fetch(WEB_APP_URL, {
         method: "POST",
-        body: JSON.stringify({ action: "updateSubmission", pin: adminPin, id, status })
+        body: JSON.stringify({ action: "updateSubmission", pin, id, status })
       });
-      const data = await res.json();
-      if (data.status === "success") {
-        if (status === "Approved") {
-          showApprovePopup(`পেমেন্ট (${id}) সুন্দরভাবে Approve হয়েছে!`);
-        }
-        await loadAdminData();
+      const d = await res.json();
+      if (d.status === "success") {
+        if (status === "Approved") triggerApproveAnim(`সাবমিশন (${id}) সুন্দরভাবে Approve হয়েছে!`);
+        await fetchAll();
       }
     }
 
-    async function deleteSub(id) {
-      if (!confirm("আপনি কি এই সাবমিশনটি ডিলিট করতে চান?")) return;
+    async function delSub(id) {
+      if (!confirm("ডিলিট করতে চান?")) return;
       const res = await fetch(WEB_APP_URL, {
         method: "POST",
-        body: JSON.stringify({ action: "deleteSubmission", pin: adminPin, id })
+        body: JSON.stringify({ action: "deleteSubmission", pin, id })
       });
-      const data = await res.json();
-      if (data.status === "success") await loadAdminData();
+      const d = await res.json();
+      if (d.status === "success") await fetchAll();
     }
 
-    async function saveSettings() {
-      const payload = {
-        action: "saveSettings",
-        pin: adminPin,
-        siteTitle: document.getElementById("sTitle").value.trim(),
-        minAmount: document.getElementById("sMin").value,
-        maxAmount: document.getElementById("sMax").value,
-        chargePercent: document.getElementById("sCharge").value,
-        telegramLink: document.getElementById("sTelegram").value.trim()
-      };
-      const res = await fetch(WEB_APP_URL, { method: "POST", body: JSON.stringify(payload) });
-      const data = await res.json();
-      alert(data.message || "Saved!");
-      await loadAdminData();
-    }
-
-    async function saveMethod() {
-      const payload = {
-        action: "saveMethod",
-        pin: adminPin,
-        name: document.getElementById("mName").value.trim(),
-        logo: document.getElementById("mLogo").value.trim(),
-        number: document.getElementById("mNumber").value.trim(),
-        type: document.getElementById("mType").value.trim(),
-        appUrl: document.getElementById("mAppUrl").value.trim()
-      };
-      if (!payload.name || !payload.number) return alert("নাম ও নম্বর দিন!");
-      const res = await fetch(WEB_APP_URL, { method: "POST", body: JSON.stringify(payload) });
-      const data = await res.json();
-      alert(data.message || "Method saved!");
-      await loadAdminData();
-    }
-
-    async function deleteMethod(id) {
+    async function saveCfg() {
       const res = await fetch(WEB_APP_URL, {
         method: "POST",
-        body: JSON.stringify({ action: "deleteMethod", pin: adminPin, id })
+        body: JSON.stringify({
+          action: "saveSettings",
+          pin,
+          siteTitle: document.getElementById("sTitle").value.trim(),
+          minAmount: document.getElementById("sMin").value,
+          maxAmount: document.getElementById("sMax").value,
+          chargePercent: document.getElementById("sCharge").value,
+          telegramLink: document.getElementById("sTg").value.trim()
+        })
       });
-      await res.json();
-      await loadAdminData();
+      const d = await res.json();
+      alert(d.message || "Saved!");
+      await fetchAll();
     }
 
-    function renderMethodsAdmin() {
-      const el = document.getElementById("methodsList");
-      el.innerHTML = (adminData.methods || []).map(m => `
+    async function addMethod() {
+      const name = document.getElementById("mName").value.trim();
+      const number = document.getElementById("mNumber").value.trim();
+      if (!name || !number) return alert("নাম ও নম্বর দিন!");
+      const res = await fetch(WEB_APP_URL, {
+        method: "POST",
+        body: JSON.stringify({
+          action: "saveMethod",
+          pin,
+          name,
+          logo: document.getElementById("mLogo").value.trim(),
+          number,
+          type: document.getElementById("mType").value.trim(),
+          appUrl: document.getElementById("mApp").value.trim()
+        })
+      });
+      const d = await res.json();
+      alert(d.message || "Saved!");
+      await fetchAll();
+    }
+
+    async function delMethod(id) {
+      await fetch(WEB_APP_URL, {
+        method: "POST",
+        body: JSON.stringify({ action: "deleteMethod", pin, id })
+      });
+      await fetchAll();
+    }
+
+    function renderMethodsBox() {
+      document.getElementById("mListBox").innerHTML = (state.methods || []).map(m => `
         <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #e2e8f0;">
           <div><strong>${m.name}</strong> — ${m.number} (${m.type})</div>
-          <button class="btn btn-delete" onclick="deleteMethod('${m.id}')">Delete</button>
+          <button class="btn b-del" onclick="delMethod('${m.id}')">Delete</button>
         </div>
       `).join("") || "<p>কোনো মেথড নেই</p>";
     }
 
-    function populateSettingsForm() {
-      const s = adminData.settings || {};
+    function fillCfgInputs() {
+      const s = state.settings || {};
       document.getElementById("sTitle").value = s.siteTitle || "";
       document.getElementById("sMin").value = s.minAmount ?? 10;
       document.getElementById("sMax").value = s.maxAmount ?? 50000;
       document.getElementById("sCharge").value = s.chargePercent ?? 0;
-      document.getElementById("sTelegram").value = s.telegramLink || "https://t.me/ashraf_developer";
+      document.getElementById("sTg").value = s.telegramLink || "https://t.me/ashraf_developer";
     }
 
-    async function loadAdminData(isInitial = false) {
-      if (!WEB_APP_URL || WEB_APP_URL === "https://script.google.com/macros/s/AKfycbzH-GEmhOo4veSFFhPIl4mJPAY_nUA7w07UJGhZ4rVz3vfL3S9r-SXHx6eegLzf8JvOsg/exec") return false;
+    async function fetchAll() {
+      if (!WEB_APP_URL || WEB_APP_URL === "https://script.google.com/macros/s/AKfycbyScigHxVUeVn2C5E5GM2tySe8ESdo4Hkz85EL0QGWG6rQaQP7RP366dkh4za0W8kVA6w/exec") return false;
       try {
-        const res = await fetch(`${WEB_APP_URL}?action=getAdminData&pin=${encodeURIComponent(adminPin)}`);
-        const data = await res.json();
-        if (data.status !== "success") return false;
-        adminData = data;
-        populateSettingsForm();
-        renderMethodsAdmin();
-        renderEarningsAndTable();
+        const res = await fetch(`${WEB_APP_URL}?action=getAdminData&pin=${encodeURIComponent(pin)}`);
+        const d = await res.json();
+        if (d.status !== "success") return false;
+        state = d;
+        fillCfgInputs();
+        renderMethodsBox();
+        renderDashboard();
         return true;
       } catch (_) {
-        return isInitial ? false : false;
+        return false;
       }
     }
 
-    // Calculator logic
-    let calcExpr = "";
-    function calcPress(v) {
-      calcExpr += v;
-      document.getElementById("calcScreen").textContent = calcExpr || "0";
-    }
-    function calcClear() {
-      calcExpr = "";
-      document.getElementById("calcScreen").textContent = "0";
-    }
-    function calcBack() {
-      calcExpr = calcExpr.slice(0, -1);
-      document.getElementById("calcScreen").textContent = calcExpr || "0";
-    }
-    function calcEquals() {
+    let cExpr = "";
+    function cAdd(v) { cExpr += v; document.getElementById("calcDisp").textContent = cExpr || "0"; }
+    function cClr() { cExpr = ""; document.getElementById("calcDisp").textContent = "0"; }
+    function cBack() { cExpr = cExpr.slice(0, -1); document.getElementById("calcDisp").textContent = cExpr || "0"; }
+    function cEq() {
       try {
-        const safe = calcExpr.replace(/%/g, "*0.01");
-        const val = Function(`"use strict";return (${safe})`)();
-        calcExpr = String(Number.isFinite(val) ? Number(val.toFixed(6)) : "Error");
-      } catch (_) {
-        calcExpr = "Error";
-      }
-      document.getElementById("calcScreen").textContent = calcExpr;
+        const val = Function(`"use strict";return (${cExpr.replace(/%/g, "*0.01")})`)();
+        cExpr = String(Number.isFinite(val) ? Number(val.toFixed(6)) : "Error");
+      } catch (_) { cExpr = "Error"; }
+      document.getElementById("calcDisp").textContent = cExpr;
     }
 
-    // Auto-login if session exists
-    if (adminPin) {
-      document.getElementById("loginScreen").style.display = "none";
-      document.getElementById("adminShell").style.display = "flex";
-      loadAdminData().then(ok => {
+    if (pin) {
+      document.getElementById("loginWrap").style.display = "none";
+      document.getElementById("adminApp").style.display = "flex";
+      fetchAll().then(ok => {
         if (!ok) {
-          localStorage.removeItem(SESSION_KEY);
+          localStorage.removeItem(PIN_STORAGE_KEY);
           location.reload();
         }
       });
