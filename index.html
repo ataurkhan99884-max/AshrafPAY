@@ -3,811 +3,995 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ashraf Auto Pay - Secure Gateway</title>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>Ashraf Auto Pay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #061412;
-      --primary-green: #0a7b5c;
-      --primary-green-hover: #08634a;
-      --navy-dark: #11132e;
-      --card-bg: #ffffff;
-      --text-main: #182220;
+      --bg-outer: #090d16;
+      --bg-card: #ffffff;
+      --primary: #6366f1;
+      --primary-dark: #4338ca;
+      --accent: #ec4899;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text-main: #0f172a;
       --text-muted: #64748b;
-      --border-light: #e2e8f0;
+      --border: #e2e8f0;
+      --soft-bg: #f8fafc;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: radial-gradient(circle at top, #0d2b26 0%, #050f0e 100%);
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top left, #1e1b4b, #090d16 55%, #111827);
       min-height: 100vh;
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       padding: 16px;
       color: var(--text-main);
+      overflow-x: hidden;
     }
 
-    .app-container {
+    /* Desktop Mobile Frame */
+    .phone-frame {
       width: 100%;
-      max-width: 430px;
+      max-width: 420px;
+      min-height: 760px;
+      background: var(--bg-card);
+      border-radius: 38px;
+      box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.55),
+        0 0 0 8px #1e293b,
+        0 0 0 11px #334155;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      animation: frameEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 0; background: var(--bg-card); }
+      .phone-frame {
+        max-width: 100%;
+        min-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    @keyframes frameEnter {
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Top Notch / Header */
+    .notch-bar {
+      width: 130px;
+      height: 22px;
+      background: #1e293b;
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 480px) {
+      .notch-bar { display: none; }
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #db2777 100%);
+      color: #fff;
+      padding: 16px 20px 26px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
       position: relative;
     }
 
-    /* Top Header */
-    .top-bar {
+    .header-top {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-      padding: 0 4px;
+      gap: 10px;
     }
-    .secure-badge {
-      color: #2dd4bf;
-      font-size: 12px;
+
+    .brand-title {
+      font-size: 1.15rem;
       font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-    .lang-pill {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 13px;
+      letter-spacing: 0.2px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
-    /* Step 1 Card */
-    .main-card {
-      background: var(--card-bg);
-      border-radius: 28px;
-      padding: 28px 22px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    .brand-badge {
+      font-size: 0.7rem;
+      background: rgba(255,255,255,0.22);
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
     }
 
-    .wallet-icon-box {
-      width: 68px;
-      height: 68px;
-      background: linear-gradient(135deg, #109c76, #097255);
-      border-radius: 20px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 0 auto 18px;
-      box-shadow: 0 12px 24px rgba(16, 156, 118, 0.25);
-      color: white;
-      font-size: 30px;
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255,255,255,0.18);
+      border-radius: 999px;
+      padding: 3px;
+      border: 1px solid rgba(255,255,255,0.25);
     }
 
-    .site-title {
-      text-align: center;
-      font-size: 24px;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 4px;
-    }
-    .site-subtitle {
-      text-align: center;
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-
-    .input-label {
-      font-size: 14px;
-      font-weight: 600;
-      color: #334155;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-    }
-    .limit-hint {
-      font-size: 12px;
-      color: var(--primary-green);
-      font-weight: 600;
-    }
-
-    .amount-input-wrap {
-      display: flex;
-      align-items: center;
-      background: #f8fafc;
-      border: 2px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 12px 16px;
-      margin-bottom: 20px;
-      transition: 0.2s;
-    }
-    .amount-input-wrap:focus-within {
-      border-color: var(--primary-green);
-      background: #fff;
-    }
-    .currency-symbol {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--primary-green);
-      margin-right: 12px;
-    }
-    .amount-input {
+    .lang-btn {
       border: none;
       background: transparent;
-      font-size: 22px;
+      color: #fff;
       font-weight: 700;
-      color: #0f172a;
-      width: 100%;
-      outline: none;
-    }
-
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-    .quick-btn {
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 10px 4px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #334155;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: all 0.2s;
-    }
-    .quick-btn.active, .quick-btn:hover {
-      background: var(--primary-green);
-      color: #fff;
-      border-color: var(--primary-green);
-      box-shadow: 0 4px 12px rgba(10, 123, 92, 0.25);
+      transition: all 0.25s ease;
     }
 
-    .pay-now-btn {
-      width: 100%;
-      background: var(--primary-green);
-      color: #fff;
-      border: none;
-      border-radius: 16px;
-      padding: 16px;
-      font-size: 17px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 10px 20px rgba(10, 123, 92, 0.25);
-      transition: 0.2s;
-    }
-    .pay-now-btn:hover { background: var(--primary-green-hover); transform: translateY(-1px); }
-
-    .footer-encryption {
-      text-align: center;
-      margin-top: 18px;
-      font-size: 12px;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 6px;
-    }
-    .footer-encryption i { color: var(--primary-green); }
-
-    /* Modal Popup (Method Selector) */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(4px);
-      display: none;
-      justify-content: center;
-      align-items: flex-end;
-      z-index: 100;
-      padding: 16px;
-    }
-    @media (min-width: 480px) { .modal-overlay { align-items: center; } }
-
-    .modal-box {
+    .lang-btn.active {
       background: #fff;
-      width: 100%;
-      max-width: 410px;
-      border-radius: 24px;
-      padding: 24px;
-      animation: slideUp 0.25s ease-out;
-    }
-    @keyframes slideUp {
-      from { transform: translateY(30px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+      color: #4f46e5;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     }
 
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #f1f5f9;
-    }
-    .modal-title { font-size: 18px; font-weight: 700; }
-    .close-modal {
-      background: #f1f5f9;
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 16px;
+    .header-sub {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      opacity: 0.92;
     }
 
-    .method-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      max-height: 320px;
-      overflow-y: auto;
-    }
-    .method-card {
-      border: 2px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 14px;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.2s;
-      background: #fff;
-    }
-    .method-card:hover {
-      border-color: var(--primary-green);
-      background: #f0fdf9;
-      transform: translateY(-2px);
-    }
-    .method-card img {
-      height: 44px;
-      width: auto;
-      object-fit: contain;
-      margin-bottom: 8px;
-    }
-    .method-card h4 { font-size: 15px; font-weight: 700; color: #0f172a; }
-    .method-card span { font-size: 11px; color: var(--text-muted); }
-
-    /* Step 2: Checkout Screen (Like Image 2) */
-    #step2Screen {
-      display: none;
-      background: #fff;
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-    }
-    .checkout-header {
-      background: var(--navy-dark);
-      color: #fff;
-      padding: 18px 20px;
-    }
-    .checkout-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-    .bn-badge {
-      background: rgba(255,255,255,0.12);
-      padding: 5px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-    }
-    .back-btn {
-      background: none;
-      border: none;
-      color: #fff;
-      font-size: 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .checkout-brand-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .brand-logos {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-    .logo-square {
-      width: 48px;
-      height: 48px;
-      background: #fff;
-      border-radius: 12px;
+    .app-body {
+      padding: 18px;
+      flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 4px;
+      gap: 16px;
     }
-    .logo-square img { width: 32px; height: 32px; object-fit: contain; }
-    .logo-square small { font-size: 9px; color: #e2136e; font-weight: 700; }
 
-    .timer-box { text-align: right; }
-    .timer-box small { display: block; font-size: 11px; color: #cbd5e1; }
-    .timer-digits { font-size: 22px; font-weight: 800; letter-spacing: 1px; }
-
-    .checkout-body { padding: 20px; }
-    .instruction-top {
-      text-align: center;
-      font-size: 14px;
-      font-weight: 600;
-      color: #334155;
-      margin-bottom: 14px;
-    }
-    .method-pill {
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 10px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
+    .section-label {
+      font-size: 0.85rem;
       font-weight: 700;
-      margin-bottom: 14px;
-    }
-    .method-pill img { height: 22px; }
-
-    .amount-summary-box {
-      background: #f8fafc;
-      border-radius: 14px;
-      padding: 12px 16px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
-    }
-    .amount-summary-box span { font-size: 15px; font-weight: 600; }
-    .amount-right { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; }
-    .copy-icon-btn {
-      background: var(--navy-dark);
-      color: #fff;
-      border: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      cursor: pointer;
     }
 
-    .warning-red {
-      color: #dc2626;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 4px;
+    /* Methods Grid */
+    .methods-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
-    .copy-note {
-      font-size: 13px;
-      color: #475569;
+
+    .method-card {
+      border: 2px solid var(--border);
+      background: var(--soft-bg);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .method-card:hover {
+      transform: translateY(-2px);
+      border-color: #a5b4fc;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.08);
+    }
+
+    .method-card.active {
+      border-color: var(--primary);
+      background: linear-gradient(145deg, #eef2ff, #fdf2f8);
+      box-shadow: 0 10px 24px rgba(99, 102, 241, 0.18);
+      transform: scale(1.01);
+    }
+
+    .method-logo {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff;
+      padding: 4px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .method-info .name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .method-info .type {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Account / Number Box */
+    .account-box {
+      background: linear-gradient(135deg, #f8fafc, #eef2ff);
+      border: 1.5px dashed #818cf8;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .acc-number {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: 0.5px;
+    }
+
+    .acc-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .btn-copy {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+      white-space: nowrap;
+    }
+
+    .btn-copy:hover { transform: translateY(-1px); }
+    .btn-copy:active { transform: scale(0.95); }
+
+    /* Inputs */
+    .input-group {
       margin-bottom: 12px;
     }
 
-    .number-box {
-      display: flex;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 14px;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-    .number-display {
-      flex: 1;
-      padding: 14px 16px;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: #0f172a;
-    }
-    .number-copy-btn {
-      width: 56px;
-      background: #f8fafc;
-      border: none;
-      border-left: 1.5px solid #cbd5e1;
-      cursor: pointer;
-      font-size: 18px;
-      color: #334155;
-    }
-    .number-copy-btn:hover { background: #e2e8f0; }
-
-    .trx-label { font-size: 14px; font-weight: 700; margin-bottom: 6px; display: block; }
-    .trx-input {
-      width: 100%;
-      background: #f1f5f9;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 14px 16px;
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 16px;
-      outline: none;
-    }
-    .trx-input:focus { border-color: var(--navy-dark); background: #fff; }
-
-    .submit-btn {
-      width: 100%;
-      background: var(--navy-dark);
-      color: #fff;
-      border: none;
-      border-radius: 28px;
-      padding: 15px;
-      font-size: 16px;
+    .input-label {
+      display: block;
+      font-size: 0.82rem;
       font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 18px;
+      margin-bottom: 6px;
+      color: var(--text-main);
     }
-    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .steps-info {
-      font-size: 13px;
-      color: #334155;
-      line-height: 1.6;
-      border-top: 1px solid #f1f5f9;
-      padding-top: 14px;
+    .input-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.8px solid var(--border);
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      background: #fff;
     }
-    .steps-info strong { color: #0f172a; }
 
-    /* Copy Alert Popup (Open App) */
-    .copy-popup-content { text-align: center; }
-    .check-circle {
-      width: 56px;
-      height: 56px;
-      background: #dcfce7;
-      color: #16a34a;
-      border-radius: 50%;
+    .input-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+    }
+
+    .trx-tip {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      color: #4338ca;
+      background: #eef2ff;
+      padding: 7px 10px;
+      border-radius: 10px;
+      line-height: 1.4;
+    }
+
+    .summary-bar {
+      background: var(--soft-bg);
+      border-radius: 14px;
+      padding: 10px 14px;
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .summary-bar strong { color: var(--primary-dark); }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.32);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-submit:active { transform: scale(0.97); }
+    .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    /* Copy Popup Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(5px);
+      display: none;
       align-items: center;
-      font-size: 26px;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.show { display: flex; animation: fadeIn 0.2s ease; }
+
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 26px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.82); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #ecfdf5;
+      color: #059669;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
       margin: 0 auto 12px;
     }
-    .open-app-btn {
+
+    .modal-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; }
+    .modal-desc { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px; line-height: 1.5; }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-open-app {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: block;
+      box-shadow: 0 8px 20px rgba(219, 39, 119, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-open-app:hover { transform: translateY(-1px); }
+
+    .btn-close-modal {
+      background: var(--soft-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Fireworks & Success Overlay */
+    .celebration-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .celebration-overlay.show { display: flex; animation: fadeIn 0.25s ease; }
+
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1001;
+    }
+
+    .success-card {
+      position: relative;
+      z-index: 1002;
+      background: #fff;
+      width: 100%;
+      max-width: 370px;
+      border-radius: 28px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .trophy-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fef08a, #f59e0b);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      margin: 0 auto 14px;
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-telegram {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       width: 100%;
-      background: #e2136e;
-      color: #fff;
-      text-decoration: none;
-      padding: 14px;
+      padding: 13px 16px;
       border-radius: 14px;
-      font-weight: 700;
-      margin-top: 14px;
+      background: linear-gradient(135deg, #0088cc, #0284c7);
+      color: #fff;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.35);
+      margin-bottom: 10px;
+      transition: transform 0.2s ease;
     }
+
+    .btn-telegram:hover { transform: translateY(-2px); }
   </style>
 </head>
 <body>
+  <canvas id="fireworksCanvas"></canvas>
 
-<div class="app-container">
-  <!-- STEP 1: AMOUNT ENTRY -->
-  <div id="step1Screen">
-    <div class="top-bar">
-      <span class="secure-badge">SECURE GATEWAY</span>
-      <div class="lang-pill"><i class="fa-solid fa-globe"></i> বাংলা / EN</div>
-    </div>
+  <div class="phone-frame">
+    <div class="notch-bar"></div>
 
-    <div class="main-card">
-      <div class="wallet-icon-box"><i class="fa-solid fa-wallet"></i></div>
-      <h1 class="site-title" id="uiSiteTitle">আশরাফ ডেভেলপার ওয়েবসাইট</h1>
-      <p class="site-subtitle">পেমেন্ট গেটওয়েতে আপনাকে স্বাগতম</p>
-
-      <div class="input-label">
-        <span>টাকার পরিমাণ লিখুন (BDT ৳)</span>
-        <span class="limit-hint" id="uiLimitHint">লিমিট: ৳১০ - ৳৫০,০০০</span>
-      </div>
-
-      <div class="amount-input-wrap">
-        <span class="currency-symbol">৳</span>
-        <input type="number" id="amountInput" class="amount-input" value="100" placeholder="0" />
-      </div>
-
-      <div class="input-label"><span>কুইক অ্যামাউন্ট সিলেক্ট করুন:</span></div>
-      <div class="quick-grid" id="quickGrid">
-        <button class="quick-btn active" onclick="setQuickAmount(100, this)">১০০</button>
-        <button class="quick-btn" onclick="setQuickAmount(200, this)">২০০</button>
-        <button class="quick-btn" onclick="setQuickAmount(300, this)">৩০০</button>
-        <button class="quick-btn" onclick="setQuickAmount(500, this)">৫০০</button>
-        <button class="quick-btn" onclick="setQuickAmount(700, this)">৭০০</button>
-        <button class="quick-btn" onclick="setQuickAmount(1000, this)">১০০০</button>
-        <button class="quick-btn" onclick="setQuickAmount(2000, this)">২০০০</button>
-        <button class="quick-btn" onclick="setQuickAmount(3000, this)">৩০০০</button>
-        <button class="quick-btn" onclick="setQuickAmount(5000, this)">৫০০০</button>
-        <button class="quick-btn" onclick="setQuickAmount(10000, this)">১০০০০</button>
-      </div>
-
-      <button class="pay-now-btn" onclick="openMethodModal()">
-        পেমেন্ট করুন <i class="fa-solid fa-arrow-right"></i>
-      </button>
-
-      <div class="footer-encryption">
-        <i class="fa-solid fa-shield-halved"></i> 100% Secure End-to-End Encryption
-      </div>
-    </div>
-  </div>
-
-  <!-- STEP 2: CHECKOUT SCREEN -->
-  <div id="step2Screen">
-    <div class="checkout-header">
-      <div class="checkout-top-row">
-        <span class="bn-badge"><i class="fa-solid fa-globe"></i> BN(বাংলাদেশ)</span>
-        <button class="back-btn" onclick="goBackStep1()"><i class="fa-solid fa-arrow-left"></i> ফিরে যান</button>
-      </div>
-      <div class="checkout-brand-row">
-        <div class="brand-logos">
-          <div class="logo-square">
-            <img id="headerMethodLogo1" src="" alt="">
-            <small id="headerMethodType">সেন্ড মানি</small>
-          </div>
-          <div class="logo-square">
-            <img id="headerMethodLogo2" src="" alt="">
-          </div>
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-title">
+          <span id="siteTitleText">আশরাফ ডেভেলপার পেমেন্ট</span>
+          <span class="brand-badge">AUTO</span>
         </div>
-        <div class="timer-box">
-          <small id="timerTypeLabel">সেন্ড মানি</small>
-          <div class="timer-digits" id="countdownTimer">15:00</div>
-          <small>অবশিষ্ট সময়</small>
+        <div class="lang-switch">
+          <button class="lang-btn active" id="btnBn" onclick="setLang('bn')">বাংলা</button>
+          <button class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
         </div>
       </div>
-    </div>
+      <div class="header-sub" id="headerSub">দ্রুত ও নিরাপদ পেমেন্ট সাবমিশন সিস্টেম</div>
+    </header>
 
-    <div class="checkout-body">
-      <p class="instruction-top" id="topGuideText">নিচে দেওয়া নম্বরে নির্দিষ্ট টাকা জমা করুন। অনুগ্রহ করে নির্দেশনা অনুসরণ করুন।</p>
-
-      <div class="method-pill">
-        <img id="pillLogo" src="" alt="">
-        <span id="pillTypeText">Send Money</span>
+    <main class="app-body">
+      <div>
+        <div class="section-label">
+          <span id="lblSelectMethod">পেমেন্ট মেথড নির্বাচন করুন</span>
+          <span id="limitText">Min: ৳10 | Max: ৳50,000</span>
+        </div>
+        <div class="methods-grid" id="methodsGrid"></div>
       </div>
 
-      <div class="amount-summary-box">
+      <div class="account-box" id="accountBox" style="display:none;">
         <div>
-          <span>পরিমাণ:</span>
-          <div id="chargeBreakdown" style="font-size:11px; color:#64748b;"></div>
+          <div class="acc-number" id="displayNumber">01601199884</div>
+          <div class="acc-hint" id="displayTypeHint">Send Money</div>
         </div>
-        <div class="amount-right">
-          <span id="finalTotalDisplay">BDT 100.00</span>
-          <button class="copy-icon-btn" onclick="copyText(currentTotalAmount, false)" title="Copy Amount">
-            <i class="fa-regular fa-copy"></i>
-          </button>
+        <button class="btn-copy" id="btnCopyNum" onclick="copyAccountNumber()">কপি করুন</button>
+      </div>
+
+      <form id="paymentForm" onsubmit="handleSubmit(event)">
+        <div class="input-group">
+          <label class="input-label" id="lblAmount" for="amountInput">টাকার পরিমাণ (BDT)</label>
+          <input type="number" step="any" id="amountInput" class="input-control" placeholder="যেমন: 100" required oninput="updateTotal()" />
         </div>
-      </div>
 
-      <p class="warning-red" id="warningRedText">এই নম্বরে শুধুমাত্র সেন্ড মানি গ্রহণ করা হয়।</p>
-      <p class="copy-note">নোট: সম্পূর্ণ একাউন্ট নম্বরটি কপি করতে কপি বাটনে ক্লিক করুন।</p>
+        <div class="summary-bar">
+          <span id="lblCharge">চার্জ: <strong id="chargeDisplay">0%</strong></span>
+          <span id="lblTotal">মোট পরিশোধ: <strong id="totalDisplay">৳0</strong></span>
+        </div>
 
-      <div class="number-box">
-        <div class="number-display" id="targetNumberDisplay">01601199884</div>
-        <button class="number-copy-btn" onclick="copyNumberAndShowPopup()">
-          <i class="fa-regular fa-copy"></i>
-        </button>
-      </div>
+        <div class="input-group">
+          <label class="input-label" id="lblTrx" for="trxInput">Transaction ID / Hash</label>
+          <input type="text" id="trxInput" class="input-control" placeholder="যেমন: 9A7B6C5D4E" required oninput="validateTrxLive()" />
+          <div class="trx-tip" id="trxRecommendation">বিকাশ/নগদ/উপায়: সাধারণত ৮-১০ অক্ষরের ইংরেজি/সংখ্যা (যেমন: 8B4K2P9M1X)। বাইনান্স: Order ID / TxID।</div>
+        </div>
 
-      <label class="trx-label">ট্রানজেকশন আইডি:</label>
-      <input type="text" id="trxIdInput" class="trx-input" placeholder="ENTER TRANSACTION ID" />
+        <button type="submit" class="btn-submit" id="submitBtn">পেমেন্ট সাবমিট করুন</button>
+        <div class="error-msg" id="errorMsg"></div>
+      </form>
+    </main>
+  </div>
 
-      <button class="submit-btn" id="submitTrxBtn" onclick="submitPayment()">জমা দিন</button>
-
-      <div class="steps-info">
-        <strong>আপনাকে কী করতে হবে:</strong><br>
-        <span id="step1Instruction">ধাপ ১: আপনার নির্বাচিত একাউন্ট খুলুন এবং সেন্ড মানি অপশনে যান।</span><br>
-        ধাপ ২: সফলভাবে টাকা পাঠানোর পর প্রাপ্ত ট্রানজেকশন আইডিটি এখানে বসান।
+  <!-- Copy & App Open Popup -->
+  <div class="modal-backdrop" id="copyModal">
+    <div class="modal-card">
+      <div class="modal-icon">✓</div>
+      <div class="modal-title" id="copyModalTitle">নম্বর কপি করা হয়েছে!</div>
+      <div class="modal-desc" id="copyModalDesc">নম্বরটি ক্লিপবোর্ডে কপি হয়েছে। এখন সরাসরি অ্যাপ ওপেন করে পেমেন্ট সম্পন্ন করুন।</div>
+      <div class="modal-actions">
+        <a href="#" class="btn-open-app" id="openAppLink" target="_blank" rel="noopener">অ্যাপ ওপেন করুন</a>
+        <button type="button" class="btn-close-modal" id="closeCopyModal" onclick="closeCopyPopup()">ঠিক আছে</button>
       </div>
     </div>
   </div>
-</div>
 
-<!-- POPUP 1: SELECT PAYMENT METHOD -->
-<div class="modal-overlay" id="methodModal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3 class="modal-title">পেমেন্ট মেথড সিলেক্ট করুন</h3>
-      <button class="close-modal" onclick="closeModal('methodModal')"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-    <div class="method-grid" id="methodListContainer">
-      <p style="grid-column: span 2; text-align:center; padding: 20px;">লোড হচ্ছে...</p>
+  <!-- Fireworks & Voice Success Modal -->
+  <div class="celebration-overlay" id="successModal">
+    <div class="success-card">
+      <div class="trophy-badge">🎉</div>
+      <div class="modal-title" id="successTitle">অভিনন্দন! আপনার পেমেন্টটি সফল হয়েছে</div>
+      <div class="modal-desc" id="successDesc">আপনার পেমেন্টটি সফল হয়েছে। আপনি আশরাফ ডেভেলপার এর সাথে যোগাযোগ করুন।</div>
+      <a href="https://t.me/ashraf_developer" target="_blank" rel="noopener" class="btn-telegram" id="telegramBtn">
+        <span>✈️</span>
+        <span id="contactUsText">Contact Us (Telegram)</span>
+      </a>
+      <button type="button" class="btn-close-modal" style="width:100%;" id="doneSuccessBtn" onclick="closeSuccessModal()">নতুন পেমেন্ট করুন</button>
     </div>
   </div>
-</div>
 
-<!-- POPUP 2: NUMBER COPIED & OPEN APP -->
-<div class="modal-overlay" id="copyAppModal">
-  <div class="modal-box copy-popup-content">
-    <div class="check-circle"><i class="fa-solid fa-check"></i></div>
-    <h3 style="margin-bottom:6px;">নম্বর কপি হয়েছে!</h3>
-    <p style="font-size:14px; color:#475569;" id="copyModalDesc">নম্বরটি কপি করা হয়েছে। এখন সরাসরি অ্যাপে গিয়ে পেমেন্ট সম্পন্ন করুন।</p>
-    <a href="#" id="directAppLink" class="open-app-btn" onclick="closeModal('copyAppModal')">
-      <i class="fa-solid fa-arrow-up-right-from-square"></i> সরাসরি অ্যাপে গিয়ে পেমেন্ট করুন
-    </a>
-    <button onclick="closeModal('copyAppModal')" style="margin-top:12px; background:none; border:none; color:#64748b; font-weight:600; cursor:pointer;">বন্ধ করুন</button>
-  </div>
-</div>
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzH-GEmhOo4veSFFhPIl4mJPAY_nUA7w07UJGhZ4rVz3vfL3S9r-SXHx6eegLzf8JvOsg/exec"; // আপনার Google Apps Script Web App URL দিন
 
-<script>
-  // ⚠️ এখানে আপনার Google Apps Script Web App URL বসান
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx4M31PlAm_mriUJCzO1rFPhrE602vZg5VIHvTYFbYLcoRxpLPW1KwrS9CNUEijG8YiuQ/exec";
+    let lang = localStorage.getItem("ashraf_lang") || "bn";
+    let config = {
+      settings: {
+        siteTitle: "আশরাফ ডেভেলপার পেমেন্ট",
+        minAmount: 10,
+        maxAmount: 50000,
+        chargePercent: 0,
+        telegramLink: "https://t.me/ashraf_developer"
+      },
+      methods: [
+        { id: "M-1", name: "bKash", logo: "https://freelogopng.com/images/all_img/1656234745bkash-app-logo-png.png", number: "01601199884", type: "Send Money", appUrl: "bkash://" },
+        { id: "M-2", name: "Nagad", logo: "https://freelogopng.com/images/all_img/1679248787Nagad-Logo.png", number: "01601199884", type: "Send Money", appUrl: "nagad://" },
+        { id: "M-3", name: "Upay", logo: "https://play-lh.googleusercontent.com/1s1k5g4s6h8x5o6y0p2v3w4x5y6z7a8b9c0d1e2f3g4h5i6j7k8l9m0n1o2p3q4r", number: "01601199884", type: "Send Money", appUrl: "upay://" },
+        { id: "M-4", name: "Binance", logo: "https://public.bnbstatic.com/static/images/common/ogImage.png", number: "Pay ID: 123456789", type: "Binance Pay", appUrl: "bnc://" }
+      ]
+    };
 
-  let appSettings = { siteTitle: "আশরাফ ডেভেলপার ওয়েবসাইট", minAmount: 10, maxAmount: 50000, chargePercent: 0 };
-  let paymentMethods = [];
-  let selectedMethod = null;
-  let currentBaseAmount = 100;
-  let currentTotalAmount = 100;
-  let timerInterval = null;
+    let selectedMethod = null;
 
-  // পেজ লোড হলে অ্যাডমিন সেটিংস ও মেথড লোড করা
-  window.onload = async () => {
-    try {
-      const res = await fetch(`${SCRIPT_URL}?action=getConfig`);
-      const data = await res.json();
-      if (data.status === "success") {
-        appSettings = data.settings;
-        paymentMethods = data.methods;
-        document.getElementById("uiSiteTitle").innerText = appSettings.siteTitle;
-        document.getElementById("uiLimitHint").innerText = `লিমিট: ৳${appSettings.minAmount} - ৳${appSettings.maxAmount}`;
+    const i18n = {
+      bn: {
+        sub: "দ্রুত ও নিরাপদ পেমেন্ট সাবমিশন সিস্টেম",
+        selectMethod: "পেমেন্ট মেথড নির্বাচন করুন",
+        copy: "কপি করুন",
+        amount: "টাকার পরিমাণ (BDT)",
+        charge: "চার্জ",
+        total: "মোট পরিশোধ",
+        trx: "Transaction ID / Hash",
+        submit: "পেমেন্ট সাবমিট করুন",
+        submitting: "সাবমিট হচ্ছে...",
+        copiedTitle: (m) => `${m} নম্বর কপি করা হয়েছে!`,
+        copiedDesc: (m) => `${m} নম্বরটি কপি করা হয়েছে। আপনার সরাসরি ${m} অ্যাপ ওপেন করুন!`,
+        openApp: (m) => `${m} অ্যাপ ওপেন করুন`,
+        ok: "ঠিক আছে",
+        successTitle: "অভিনন্দন! আপনার পেমেন্টটি সফল হয়েছে",
+        successDesc: "অভিনন্দন! আপনার পেমেন্টটি সফল হয়েছে। আপনি আশরাফ ডেভেলপার এর সাথে যোগাযোগ করুন।",
+        contactUs: "Contact Us (আশরাফ ডেভেলপার)",
+        newPay: "নতুন পেমেন্ট করুন",
+        voiceMsg: "অভিনন্দন! আপনার পেমেন্টটি সফল হয়েছে। আপনি আশরাফ ডেভেলপার এর সাথে যোগাযোগ করুন।",
+        invalidAmt: (min, max) => `পরিমাণ অবশ্যই ৳${min} থেকে ৳${max} এর মধ্যে হতে হবে।`,
+        invalidTrx: (m) => `${m}-এর সঠিক Transaction ID দিন!`
+      },
+      en: {
+        sub: "Fast & Secure Payment Submission System",
+        selectMethod: "Select Payment Method",
+        copy: "Copy",
+        amount: "Amount (BDT)",
+        charge: "Charge",
+        total: "Total Payable",
+        trx: "Transaction ID / Hash",
+        submit: "Submit Payment",
+        submitting: "Submitting...",
+        copiedTitle: (m) => `${m} Number Copied!`,
+        copiedDesc: (m) => `${m} number has been copied. Open your ${m} app now!`,
+        openApp: (m) => `Open ${m} App`,
+        ok: "Got it",
+        successTitle: "Congratulations! Payment Successful",
+        successDesc: "Congratulations! Your payment is successful. Please contact Ashraf Developer.",
+        contactUs: "Contact Us (Ashraf Developer)",
+        newPay: "Make Another Payment",
+        voiceMsg: "Congratulations! Your payment is successful. Please contact Ashraf Developer.",
+        invalidAmt: (min, max) => `Amount must be between ৳${min} and ৳${max}.`,
+        invalidTrx: (m) => `Please enter a valid Transaction ID for ${m}!`
       }
-    } catch (e) {
-      console.error("Config load error:", e);
+    };
+
+    function getTrxRule(methodName = "") {
+      const n = methodName.toLowerCase();
+      if (n.includes("bkash") || n.includes("বিকাশ")) {
+        return {
+          regex: /^[A-Z0-9]{8,12}$/i,
+          bn: "বিকাশ রেকমেন্ডেশন: সাধারণত ৮–১০ অক্ষরের ইংরেজি বড় হাতের অক্ষর ও সংখ্যার সমন্বয় (যেমন: 9B7X2K4M1L)।",
+          en: "bKash Recommendation: Usually 8–10 alphanumeric characters (e.g., 9B7X2K4M1L)."
+        };
+      }
+      if (n.includes("nagad") || n.includes("নগদ")) {
+        return {
+          regex: /^[A-Z0-9]{6,14}$/i,
+          bn: "নগদ রেকমেন্ডেশন: নগদ ট্রানজেকশন আইডি (যেমন: 7NG4K9P2L)।",
+          en: "Nagad Recommendation: Nagad TrxID format (e.g., 7NG4K9P2L)."
+        };
+      }
+      if (n.includes("upay") || n.includes("উপায়")) {
+        return {
+          regex: /^[A-Z0-9]{6,15}$/i,
+          bn: "উপায় রেকমেন্ডেশন: উপায় অ্যাপ বা SMS থেকে পাওয়া সঠিক TrxID দিন।",
+          en: "Upay Recommendation: Enter the valid TrxID from Upay app or SMS."
+        };
+      }
+      if (n.includes("binance") || n.includes("বাইনান্স")) {
+        return {
+          regex: /^[A-Z0-9_-]{6,32}$/i,
+          bn: "বাইনান্স রেকমেন্ডেশন: Binance Order ID বা TxID / Pay Transaction ID দিন।",
+          en: "Binance Recommendation: Enter your Binance Order ID or TxID."
+        };
+      }
+      return {
+        regex: /^[A-Z0-9_-]{5,30}$/i,
+        bn: "সঠিক Transaction ID দিন (স্পেস ছাড়া)।",
+        en: "Enter a valid Transaction ID without spaces."
+      };
     }
-  };
 
-  function setQuickAmount(val, btn) {
-    document.getElementById("amountInput").value = val;
-    document.querySelectorAll(".quick-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-  }
-
-  function openMethodModal() {
-    const amt = parseFloat(document.getElementById("amountInput").value);
-    const min = parseFloat(appSettings.minAmount);
-    const max = parseFloat(appSettings.maxAmount);
-
-    if (!amt || amt < min || amt > max) {
-      alert(`অনুগ্রহ করে ৳${min} থেকে ৳${max} এর মধ্যে সঠিক পরিমাণ লিখুন।`);
-      return;
+    function setLang(newLang) {
+      lang = newLang;
+      localStorage.setItem("ashraf_lang", lang);
+      document.getElementById("btnBn").classList.toggle("active", lang === "bn");
+      document.getElementById("btnEn").classList.toggle("active", lang === "en");
+      applyTexts();
     }
 
-    currentBaseAmount = amt;
-    const container = document.getElementById("methodListContainer");
-    container.innerHTML = "";
+    function applyTexts() {
+      const t = i18n[lang];
+      const s = config.settings;
+      document.getElementById("siteTitleText").textContent = s.siteTitle || "Ashraf Auto Pay";
+      document.getElementById("headerSub").textContent = t.sub;
+      document.getElementById("lblSelectMethod").textContent = t.selectMethod;
+      document.getElementById("limitText").textContent = `Min: ৳${s.minAmount} | Max: ৳${s.maxAmount}`;
+      document.getElementById("btnCopyNum").textContent = t.copy;
+      document.getElementById("lblAmount").textContent = t.amount;
+      document.getElementById("lblTrx").textContent = t.trx;
+      document.getElementById("submitBtn").textContent = t.submit;
+      document.getElementById("successTitle").textContent = t.successTitle;
+      document.getElementById("successDesc").textContent = t.successDesc;
+      document.getElementById("contactUsText").textContent = t.contactUs;
+      document.getElementById("doneSuccessBtn").textContent = t.newPay;
+      document.getElementById("closeCopyModal").textContent = t.ok;
 
-    if (paymentMethods.length === 0) {
-      container.innerHTML = `<p style="grid-column: span 2; text-align:center;">কোনো পেমেন্ট মেথড পাওয়া যায়নি।</p>`;
-    } else {
-      paymentMethods.forEach(m => {
+      const tg = s.telegramLink || "https://t.me/ashraf_developer";
+      document.getElementById("telegramBtn").href = tg;
+
+      if (selectedMethod) {
+        document.getElementById("openAppLink").textContent = t.openApp(selectedMethod.name);
+        const rule = getTrxRule(selectedMethod.name);
+        document.getElementById("trxRecommendation").textContent = lang === "bn" ? rule.bn : rule.en;
+      }
+      updateTotal();
+    }
+
+    function renderMethods() {
+      const grid = document.getElementById("methodsGrid");
+      grid.innerHTML = "";
+      config.methods.forEach((m, idx) => {
         const card = document.createElement("div");
-        card.className = "method-card";
+        card.className = "method-card" + (selectedMethod && selectedMethod.id === m.id ? " active" : "");
         card.innerHTML = `
-          <img src="${m.logo}" alt="${m.name}" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2830/2830284.png'">
-          <h4>${m.name}</h4>
-          <span>${m.type}</span>
+          <img class="method-logo" src="${m.logo}" alt="${m.name}" onerror="this.style.display='none'" />
+          <div class="method-info">
+            <div class="name">${m.name}</div>
+            <div class="type">${m.type || "Payment"}</div>
+          </div>
         `;
         card.onclick = () => selectMethod(m);
-        container.appendChild(card);
+        grid.appendChild(card);
+        if (idx === 0 && !selectedMethod) selectMethod(m);
       });
     }
 
-    document.getElementById("methodModal").style.display = "flex";
-  }
-
-  function selectMethod(method) {
-    selectedMethod = method;
-    closeModal("methodModal");
-
-    const chargePct = parseFloat(appSettings.chargePercent) || 0;
-    const chargeAmt = (currentBaseAmount * chargePct) / 100;
-    currentTotalAmount = (currentBaseAmount + chargeAmt).toFixed(2);
-
-    // UI আপডেট
-    document.getElementById("headerMethodLogo1").src = method.logo;
-    document.getElementById("headerMethodLogo2").src = method.logo;
-    document.getElementById("pillLogo").src = method.logo;
-    document.getElementById("headerMethodType").innerText = method.type;
-    document.getElementById("timerTypeLabel").innerText = method.type;
-    document.getElementById("pillTypeText").innerText = method.type;
-
-    document.getElementById("topGuideText").innerText = `নিচে দেওয়া ${method.name} নম্বরে নির্দিষ্ট টাকা জমা করুন। অনুগ্রহ করে নির্দেশনা অনুসরণ করুন।`;
-    document.getElementById("warningRedText").innerText = `এই ${method.name} নম্বরে শুধুমাত্র ${method.type} গ্রহণ করা হয়।`;
-    document.getElementById("step1Instruction").innerText = `ধাপ ১: আপনার নির্বাচিত ${method.name} একাউন্ট খুলুন এবং ${method.type} অপশনে যান।`;
-    document.getElementById("targetNumberDisplay").innerText = method.number;
-    document.getElementById("finalTotalDisplay").innerText = `BDT ${currentTotalAmount}`;
-
-    if (chargePct > 0) {
-      document.getElementById("chargeBreakdown").innerText = `(মূল: ৳${currentBaseAmount} + চার্জ ${chargePct}%: ৳${chargeAmt.toFixed(2)})`;
-    } else {
-      document.getElementById("chargeBreakdown").innerText = "";
+    function selectMethod(m) {
+      selectedMethod = m;
+      renderMethods();
+      document.getElementById("accountBox").style.display = "flex";
+      document.getElementById("displayNumber").textContent = m.number;
+      document.getElementById("displayTypeHint").textContent = `${m.name} • ${m.type || "Send Money"}`;
+      applyTexts();
+      document.getElementById("errorMsg").textContent = "";
     }
 
-    document.getElementById("step1Screen").style.display = "none";
-    document.getElementById("step2Screen").style.display = "block";
-    startTimer(15 * 60);
-  }
+    function updateTotal() {
+      const amt = parseFloat(document.getElementById("amountInput").value) || 0;
+      const chargePct = parseFloat(config.settings.chargePercent) || 0;
+      const total = amt + (amt * chargePct) / 100;
+      const t = i18n[lang];
+      document.getElementById("lblCharge").innerHTML = `${t.charge}: <strong>${chargePct}%</strong>`;
+      document.getElementById("lblTotal").innerHTML = `${t.total}: <strong>৳${total.toFixed(2).replace(/\.00$/, "")}</strong>`;
+    }
 
-  function goBackStep1() {
-    clearInterval(timerInterval);
-    document.getElementById("step2Screen").style.display = "none";
-    document.getElementById("step1Screen").style.display = "block";
-  }
+    function getPlayStoreFallback(methodName = "") {
+      const n = methodName.toLowerCase();
+      if (n.includes("bkash")) return "https://play.google.com/store/apps/details?id=com.bKash.customerapp";
+      if (n.includes("nagad")) return "https://play.google.com/store/apps/details?id=com.konasl.nagad";
+      if (n.includes("upay")) return "https://play.google.com/store/apps/details?id=bd.com.upay.customer";
+      if (n.includes("binance")) return "https://play.google.com/store/apps/details?id=com.binance.dev";
+      return "https://play.google.com/store";
+    }
 
-  function startTimer(duration) {
-    clearInterval(timerInterval);
-    let timer = duration;
-    timerInterval = setInterval(() => {
-      const minutes = String(Math.floor(timer / 60)).padStart(2, "0");
-      const seconds = String(timer % 60).padStart(2, "0");
-      document.getElementById("countdownTimer").innerText = `${minutes}:${seconds}`;
-      if (--timer < 0) {
-        clearInterval(timerInterval);
-        alert("পেমেন্টের সময় শেষ হয়ে গেছে! আবার চেষ্টা করুন।");
-        goBackStep1();
+    function copyAccountNumber() {
+      if (!selectedMethod) return;
+      const numOnly = String(selectedMethod.number).replace(/^(Pay ID:\s*)/i, "").trim();
+      navigator.clipboard?.writeText(numOnly).catch(() => {});
+
+      const t = i18n[lang];
+      document.getElementById("copyModalTitle").textContent = t.copiedTitle(selectedMethod.name);
+      document.getElementById("copyModalDesc").textContent = t.copiedDesc(selectedMethod.name);
+
+      const linkEl = document.getElementById("openAppLink");
+      linkEl.textContent = t.openApp(selectedMethod.name);
+      const fallbackUrl = getPlayStoreFallback(selectedMethod.name);
+
+      linkEl.onclick = (e) => {
+        if (selectedMethod.appUrl && selectedMethod.appUrl.includes("://")) {
+          e.preventDefault();
+          const start = Date.now();
+          window.location.href = selectedMethod.appUrl;
+          setTimeout(() => {
+            if (Date.now() - start < 1800) {
+              window.open(fallbackUrl, "_blank", "noopener");
+            }
+          }, 1100);
+        } else {
+          linkEl.href = fallbackUrl;
+        }
+      };
+
+      document.getElementById("copyModal").classList.add("show");
+    }
+
+    function closeCopyPopup() {
+      document.getElementById("copyModal").classList.remove("show");
+    }
+
+    function validateTrxLive() {
+      if (!selectedMethod) return;
+      const val = document.getElementById("trxInput").value.trim();
+      const rule = getTrxRule(selectedMethod.name);
+      const errEl = document.getElementById("errorMsg");
+      if (val && !rule.regex.test(val)) {
+        errEl.textContent = i18n[lang].invalidTrx(selectedMethod.name);
+      } else {
+        errEl.textContent = "";
       }
-    }, 1000);
-  }
-
-  function copyText(text, showAlert = true) {
-    navigator.clipboard.writeText(text);
-    if (showAlert) alert("কপি হয়েছে: " + text);
-  }
-
-  function copyNumberAndShowPopup() {
-    navigator.clipboard.writeText(selectedMethod.number);
-    const appBtn = document.getElementById("directAppLink");
-    document.getElementById("copyModalDesc").innerText = `${selectedMethod.name} নম্বর (${selectedMethod.number}) কপি করা হয়েছে।`;
-
-    if (selectedMethod.appUrl && selectedMethod.appUrl.trim() !== "") {
-      appBtn.style.display = "inline-flex";
-      appBtn.href = selectedMethod.appUrl;
-      appBtn.innerHTML = `<i class="fa-solid fa-mobile-screen-button"></i> ${selectedMethod.name} অ্যাপে সরাসরি গিয়ে পেমেন্ট করুন`;
-    } else {
-      appBtn.style.display = "none";
-    }
-    document.getElementById("copyAppModal").style.display = "flex";
-  }
-
-  function closeModal(id) {
-    document.getElementById(id).style.display = "none";
-  }
-
-  async function submitPayment() {
-    const trxId = document.getElementById("trxIdInput").value.trim();
-    if (trxId.length < 6) {
-      alert("অনুগ্রহ করে সঠিক Transaction ID লিখুন!");
-      return;
     }
 
-    const btn = document.getElementById("submitTrxBtn");
-    btn.disabled = true;
-    btn.innerText = "যাচাই করা হচ্ছে...";
+    function speakMessage(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang === "bn" ? "bn-BD" : "en-US";
+      utter.rate = 0.98;
+      window.speechSynthesis.speak(utter);
+    }
 
-    try {
-      const res = await fetch(SCRIPT_URL, {
-        method: "POST",
-        body: JSON.stringify({
-          action: "submitPayment",
-          method: selectedMethod.name,
-          baseAmount: currentBaseAmount,
-          totalAmount: currentTotalAmount,
-          trxId: trxId
-        })
-      });
-      const result = await res.json();
-      alert(result.message);
-      if (result.status === "success") {
-        document.getElementById("trxIdInput").value = "";
-        goBackStep1();
+    // Fireworks Canvas Animation
+    let fwAnimId = null;
+    function launchFireworks() {
+      const canvas = document.getElementById("fireworksCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ["#ff477e", "#ffbe0b", "#3a86ff", "#06d6a0", "#c77dff", "#ff6b6b"];
+
+      function spawnBurst() {
+        const cx = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
+        const cy = Math.random() * canvas.height * 0.45 + 60;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < 42; i++) {
+          const angle = (Math.PI * 2 * i) / 42;
+          const speed = Math.random() * 4.5 + 1.5;
+          particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            color,
+            size: Math.random() * 3 + 2
+          });
+        }
       }
-    } catch (e) {
-      alert("নেটওয়ার্ক সমস্যা! আবার চেষ্টা করুন।");
-    } finally {
-      btn.disabled = false;
-      btn.innerText = "জমা দিন";
+
+      spawnBurst();
+      const burstInterval = setInterval(spawnBurst, 550);
+      setTimeout(() => clearInterval(burstInterval), 3200);
+
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.alpha -= 0.016;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (particles.length > 0 || burstInterval) {
+          fwAnimId = requestAnimationFrame(render);
+        }
+      }
+      render();
     }
-  }
-</script>
+
+    function stopFireworks() {
+      if (fwAnimId) cancelAnimationFrame(fwAnimId);
+      const canvas = document.getElementById("fireworksCanvas");
+      canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function triggerSuccessCelebration() {
+      document.getElementById("successModal").classList.add("show");
+      launchFireworks();
+      speakMessage(i18n[lang].voiceMsg);
+    }
+
+    function closeSuccessModal() {
+      document.getElementById("successModal").classList.remove("show");
+      stopFireworks();
+      document.getElementById("paymentForm").reset();
+      updateTotal();
+    }
+
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const errEl = document.getElementById("errorMsg");
+      const btn = document.getElementById("submitBtn");
+      const t = i18n[lang];
+
+      const baseAmount = parseFloat(document.getElementById("amountInput").value);
+      const trxId = document.getElementById("trxInput").value.trim().toUpperCase();
+      const minA = parseFloat(config.settings.minAmount) || 10;
+      const maxA = parseFloat(config.settings.maxAmount) || 50000;
+      const chargePct = parseFloat(config.settings.chargePercent) || 0;
+      const totalAmount = baseAmount + (baseAmount * chargePct) / 100;
+
+      if (!selectedMethod) return;
+      if (isNaN(baseAmount) || baseAmount < minA || baseAmount > maxA) {
+        errEl.textContent = t.invalidAmt(minA, maxA);
+        return;
+      }
+
+      const rule = getTrxRule(selectedMethod.name);
+      if (!rule.regex.test(trxId)) {
+        errEl.textContent = t.invalidTrx(selectedMethod.name);
+        return;
+      }
+
+      errEl.textContent = "";
+      btn.disabled = true;
+      btn.textContent = t.submitting;
+
+      try {
+        if (!WEB_APP_URL || WEB_APP_URL === "https://script.google.com/macros/s/AKfycbzH-GEmhOo4veSFFhPIl4mJPAY_nUA7w07UJGhZ4rVz3vfL3S9r-SXHx6eegLzf8JvOsg/exec") {
+          throw new Error("Web App URL configured নয়");
+        }
+        const res = await fetch(WEB_APP_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "submitPayment",
+            method: selectedMethod.name,
+            baseAmount,
+            totalAmount,
+            trxId
+          })
+        });
+        const data = await res.json();
+        if (data.status === "error") {
+          errEl.textContent = data.message;
+        } else {
+          triggerSuccessCelebration();
+        }
+      } catch (err) {
+        errEl.textContent = err.message || "Network error";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = t.submit;
+      }
+    }
+
+    async function loadConfig() {
+      renderMethods();
+      applyTexts();
+      if (!WEB_APP_URL || WEB_APP_URL === "https://script.google.com/macros/s/AKfycbzH-GEmhOo4veSFFhPIl4mJPAY_nUA7w07UJGhZ4rVz3vfL3S9r-SXHx6eegLzf8JvOsg/exec") return;
+      try {
+        const res = await fetch(`${WEB_APP_URL}?action=getConfig`);
+        const data = await res.json();
+        if (data.status === "success") {
+          config.settings = { ...config.settings, ...data.settings };
+          if (Array.isArray(data.methods) && data.methods.length) {
+            config.methods = data.methods;
+            selectedMethod = null;
+          }
+          renderMethods();
+          applyTexts();
+        }
+      } catch (_) {}
+    }
+
+    loadConfig();
+  </script>
 </body>
 </html>
