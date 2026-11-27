@@ -3,732 +3,250 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ashraf Auto Pay — Premium Admin</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Ashraf Auto Pay - Admin Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --navy: #0f172a;
-      --soft: #f1f5f9;
-      --border: #e2e8f0;
-      --success: #059669;
-      --warning: #d97706;
-      --danger: #dc2626;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
-      background: #f8fafc;
-      color: var(--navy);
-      min-height: 100vh;
-    }
-
-    .login-wrap {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #061311, #0f2925);
-      padding: 20px;
-    }
-
-    .login-card {
-      background: #fff;
-      width: 100%;
-      max-width: 370px;
-      border-radius: 24px;
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
-    }
-
-    .pin-box {
-      width: 100%;
-      padding: 13px;
-      border-radius: 14px;
-      border: 2px solid var(--border);
-      font-size: 1.15rem;
-      letter-spacing: 6px;
-      text-align: center;
-      margin: 14px 0;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .btn:active { transform: scale(0.96); }
-    .btn-main { background: linear-gradient(135deg, #0d9488, #047857); color: #fff; width: 100%; padding: 13px; font-size: 0.96rem; }
-
-    .admin-app { display: none; min-height: 100vh; flex-direction: column; }
-
-    .topbar {
-      background: linear-gradient(135deg, #09201c, #0f766e);
-      color: #fff;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-    }
-
-    .top-left { display: flex; align-items: center; gap: 12px; }
-    .icon-btn {
-      background: rgba(255,255,255,0.14);
-      border: none;
-      color: #fff;
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      font-size: 1.1rem;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-
-    .top-right { display: flex; gap: 8px; position: relative; }
-
-    .dot-menu {
-      position: absolute;
-      top: 46px;
-      right: 0;
-      background: #fff;
-      color: var(--navy);
-      border-radius: 16px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
-      border: 1px solid var(--border);
-      width: 215px;
-      padding: 8px;
-      display: none;
-      flex-direction: column;
-      gap: 4px;
-      z-index: 90;
-    }
-
-    .dot-menu.show { display: flex; }
-    .dot-menu button {
-      background: none;
-      border: none;
-      text-align: left;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      color: var(--navy);
-    }
-    .dot-menu button:hover { background: var(--soft); }
-
-    /* Drawer */
-    .drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; z-index: 100; }
-    .drawer-bg.show { display: block; }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      left: -275px;
-      width: 270px;
-      height: 100%;
-      background: #fff;
-      z-index: 110;
-      padding: 20px 14px;
-      transition: left 0.25s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      box-shadow: 10px 0 30px rgba(0,0,0,0.2);
-    }
-
-    .drawer.open { left: 0; }
-    .drawer-head { font-weight: 800; font-size: 1.05rem; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 8px; color: var(--primary); }
-    .drawer-btn {
-      border: none;
-      background: none;
-      padding: 11px 14px;
-      border-radius: 12px;
-      text-align: left;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      color: var(--navy);
-    }
-    .drawer-btn:hover, .drawer-btn.active { background: #ecfdf5; color: var(--primary); }
-
-    .content { max-width: 1120px; width: 100%; margin: 0 auto; padding: 20px 16px 50px; }
-    .tab-sec { display: none; }
-    .tab-sec.active { display: block; animation: fadeIn 0.22s ease; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .stat-box {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
-    }
-
-    .stat-box .lbl { font-size: 0.8rem; color: #64748b; font-weight: 700; }
-    .stat-box .num { font-size: 1.45rem; font-weight: 800; color: var(--primary); margin-top: 4px; }
-
-    .filter-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .range-btns { display: flex; flex-wrap: wrap; gap: 6px; }
-    .r-btn {
-      border: 1px solid var(--border);
-      background: var(--soft);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-    .r-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    .card-box {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.03);
-    }
-
-    .tbl-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 720px; }
-    th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.86rem; }
-    th { background: var(--soft); font-weight: 800; }
-
-    .pill-status { padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
-    .st-Approved, .st-Verified { background: #dcfce7; color: #166534; }
-    .st-Pending { background: #fef3c7; color: #92400e; }
-    .st-Rejected { background: #fee2e2; color: #991b1b; }
-
-    .act-group { display: flex; gap: 6px; }
-    .b-app { background: var(--success); color: #fff; padding: 6px 10px; font-size: 0.78rem; }
-    .b-rej { background: var(--warning); color: #fff; padding: 6px 10px; font-size: 0.78rem; }
-    .b-del { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 0.78rem; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .inp-group label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
-    .inp-group input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border); font-family: inherit; }
-
-    /* Calculator */
-    .calc-panel { max-width: 330px; background: #09201c; color: #fff; border-radius: 22px; padding: 16px; }
-    .calc-disp { background: #133630; padding: 14px; border-radius: 12px; text-align: right; font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; overflow-x: auto; }
-    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .c-key { padding: 12px; border: none; border-radius: 10px; font-weight: 800; font-size: 1rem; cursor: pointer; background: #1c4a42; color: #fff; }
-    .c-key.op { background: #0d9488; }
-    .c-key.eq { background: #10b981; }
-    .c-key.cl { background: #dc2626; }
-
-    /* Animated Approve Popup */
-    .approve-anim-popup {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: linear-gradient(135deg, #059669, #10b981);
-      color: #fff;
-      padding: 16px 22px;
-      border-radius: 18px;
-      font-weight: 800;
-      box-shadow: 0 18px 40px rgba(5, 150, 105, 0.4);
-      display: none;
-      align-items: center;
-      gap: 10px;
-      z-index: 2000;
-      animation: popUpBounce 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .approve-anim-popup.show { display: flex; }
-
-    @keyframes popUpBounce {
-      from { opacity: 0; transform: translateY(20px) scale(0.82); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', sans-serif; }
+    body { background: #f1f5f9; color: #0f172a; padding: 16px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .card { background: #fff; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    h2 { font-size: 20px; margin-bottom: 14px; color: #0a7b5c; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; margin-bottom: 10px; }
+    .btn { background: #0a7b5c; color: #fff; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    .btn-danger { background: #dc2626; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 10px 8px; text-align: left; }
+    th { background: #f8fafc; }
+    .badge { padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+    .badge-Verified { background: #dcfce7; color: #16a34a; }
+    .badge-Pending { background: #fef9c3; color: #ca8a04; }
+    .badge-Rejected { background: #fee2e2; color: #dc2626; }
+    #loginBox { max-width: 380px; margin: 80px auto; text-align: center; }
   </style>
 </head>
 <body>
-  <!-- Login -->
-  <div class="login-wrap" id="loginWrap">
-    <div class="login-card">
-      <h2 style="margin-bottom:6px;">🔐 অ্যাডমিন লগইন</h2>
-      <p style="font-size:0.86rem;color:#64748b;">একবার লগইন করলে বারবার পিন চাওয়া হবে না</p>
-      <input type="password" id="pinField" class="pin-box" placeholder="••••••" maxlength="12" />
-      <button class="btn btn-main" onclick="doLogin()">লগইন করুন</button>
-      <div id="loginErr" style="color:#dc2626;font-size:0.84rem;margin-top:10px;"></div>
+
+<div id="loginBox" class="card">
+  <h2>অ্যাডমিন লগইন</h2>
+  <input type="password" id="adminPinInput" placeholder="অ্যাডমিন পিন দিন (Default: 123456)" />
+  <button class="btn" style="width:100%;" onclick="loadAdminData()">লগইন করুন</button>
+</div>
+
+<div id="dashboard" class="container" style="display:none;">
+  <!-- 1. General Settings -->
+  <div class="card">
+    <h2>১. পেমেন্ট লিমিট ও চার্জ সেটিংস</h2>
+    <div class="grid-2">
+      <div>
+        <label>ওয়েবসাইটের নাম</label>
+        <input type="text" id="setSiteTitle" />
+      </div>
+      <div>
+        <label>মিনিমাম পেমেন্ট (৳)</label>
+        <input type="number" id="setMin" />
+      </div>
+      <div>
+        <label>ম্যাক্সিমাম পেমেন্ট (৳)</label>
+        <input type="number" id="setMax" />
+      </div>
+      <div>
+        <label>অতিরিক্ত চার্জ (%)</label>
+        <input type="number" step="0.1" id="setCharge" />
+      </div>
+    </div>
+    <button class="btn" onclick="saveSettings()">সেটিংস সেভ করুন</button>
+  </div>
+
+  <!-- 2. Manage Payment Methods -->
+  <div class="card">
+    <h2>২. পেমেন্ট মেথড যোগ / পরিবর্তন করুন</h2>
+    <input type="hidden" id="editMethodId" />
+    <div class="grid-2">
+      <div>
+        <label>মেথডের নাম (যেমন: bKash, Nagad, Rocket)</label>
+        <input type="text" id="mName" placeholder="bKash" />
+      </div>
+      <div>
+        <label>লোগো ইমেজ লিংক (URL)</label>
+        <input type="text" id="mLogo" placeholder="https://example.com/bkash.png" />
+      </div>
+      <div>
+        <label>একাউন্ট নম্বর</label>
+        <input type="text" id="mNumber" placeholder="017XXXXXXXX" />
+      </div>
+      <div>
+        <label>পেমেন্ট টাইপ</label>
+        <select id="mType">
+          <option value="Send Money">Send Money</option>
+          <option value="Cash Out">Cash Out</option>
+          <option value="Payment">Payment</option>
+        </select>
+      </div>
+      <div>
+        <label>অ্যাপ ওপেন লিংক (ঐচ্ছিক - যেমন: bkash:// বা nagad://)</label>
+        <input type="text" id="mAppUrl" placeholder="bkash://" />
+      </div>
+    </div>
+    <button class="btn" onclick="saveMethod()">মেথড সেভ করুন</button>
+    <button class="btn" style="background:#64748b;" onclick="clearMethodForm()">রিসেট</button>
+
+    <div style="overflow-x:auto; margin-top:16px;">
+      <table>
+        <thead>
+          <tr><th>লোগো</th><th>নাম</th><th>নম্বর</th><th>টাইপ</th><th>অ্যাকশন</th></tr>
+        </thead>
+        <tbody id="methodsTableBody"></tbody>
+      </table>
     </div>
   </div>
 
-  <!-- Drawer -->
-  <div class="drawer-bg" id="drawerBg" onclick="openDrawer(false)"></div>
-  <aside class="drawer" id="drawer">
-    <div class="drawer-head">⚡ Ashraf Auto Pay Admin</div>
-    <button class="drawer-btn active" data-tab="overview" onclick="goTab('overview')">📊 ড্যাশবোর্ড ও আয়</button>
-    <button class="drawer-btn" data-tab="orders" onclick="goTab('orders')">💳 সাবমিশন (Approve/Reject/Delete)</button>
-    <button class="drawer-btn" data-tab="calc" onclick="goTab('calc')">🧮 ক্যালকুলেটর</button>
-    <button class="drawer-btn" data-tab="methods" onclick="goTab('methods')">🏦 পেমেন্ট মেথড</button>
-    <button class="drawer-btn" data-tab="settings" onclick="goTab('settings')">⚙️ সেটিংস ও টেলিগ্রাম</button>
-    <button class="drawer-btn" style="margin-top:auto;color:#dc2626;" onclick="doLogout()">🚪 লগআউট</button>
-  </aside>
-
-  <!-- Main Shell -->
-  <div class="admin-app" id="adminApp">
-    <header class="topbar">
-      <div class="top-left">
-        <button class="icon-btn" onclick="openDrawer(true)">☰</button>
-        <strong>অ্যাডমিন প্যানেল</strong>
-      </div>
-      <div class="top-right">
-        <button class="icon-btn" onclick="fetchAll()" title="Refresh">↻</button>
-        <button class="icon-btn" onclick="toggleDots(event)" title="More">⋮</button>
-        <div class="dot-menu" id="dotMenu">
-          <button onclick="goTab('overview');toggleDots()">📊 ড্যাশবোর্ড</button>
-          <button onclick="goTab('orders');toggleDots()">💳 সাবমিশন ম্যানেজ</button>
-          <button onclick="goTab('calc');toggleDots()">🧮 ক্যালকুলেটর</button>
-          <button onclick="goTab('settings');toggleDots()">✈️ টেলিগ্রাম লিংক সেট করুন</button>
-          <button onclick="doLogout()" style="color:#dc2626;">🚪 লগআউট</button>
-        </div>
-      </div>
-    </header>
-
-    <main class="content">
-      <div class="filter-card">
-        <div class="range-btns">
-          <button class="r-btn active" id="r-all" onclick="pickRange('all')">All</button>
-          <button class="r-btn" id="r-today" onclick="pickRange('today')">Today</button>
-          <button class="r-btn" id="r-week" onclick="pickRange('week')">This Week</button>
-          <button class="r-btn" id="r-month" onclick="pickRange('month')">This Month</button>
-          <button class="r-btn" id="r-year" onclick="pickRange('year')">This Year</button>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:0.84rem;">
-          <span>থেকে:</span>
-          <input type="date" id="dFrom" onchange="renderDashboard()" style="padding:6px 10px;border-radius:10px;border:1px solid #cbd5e1;" />
-          <span>পর্যন্ত:</span>
-          <input type="date" id="dTo" onchange="renderDashboard()" style="padding:6px 10px;border-radius:10px;border:1px solid #cbd5e1;" />
-        </div>
-      </div>
-
-      <!-- Tab 1: Overview -->
-      <section class="tab-sec active" id="sec-overview">
-        <div class="stats-row">
-          <div class="stat-box"><div class="lbl">Today Earning</div><div class="num" id="sToday">৳0</div></div>
-          <div class="stat-box"><div class="lbl">This Week</div><div class="num" id="sWeek">৳0</div></div>
-          <div class="stat-box"><div class="lbl">This Month</div><div class="num" id="sMonth">৳0</div></div>
-          <div class="stat-box"><div class="lbl">This Year</div><div class="num" id="sYear">৳0</div></div>
-          <div class="stat-box"><div class="lbl">Selected Range</div><div class="num" id="sRange">৳0</div></div>
-        </div>
-
-        <div class="card-box">
-          <h3 style="margin-bottom:12px;">সাম্প্রতিক সাবমিশন</h3>
-          <div class="tbl-wrap">
-            <table>
-              <thead>
-                <tr><th>ID</th><th>সময়</th><th>মেথড</th><th>পরিমাণ</th><th>TrxID</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr>
-              </thead>
-              <tbody id="tblRecent"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- Tab 2: Orders -->
-      <section class="tab-sec" id="sec-orders">
-        <div class="card-box">
-          <h3 style="margin-bottom:12px;">সকল সাবমিশন (Approve / Reject / Delete)</h3>
-          <div class="tbl-wrap">
-            <table>
-              <thead>
-                <tr><th>ID</th><th>সময়</th><th>মেথড</th><th>পরিমাণ</th><th>TrxID</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr>
-              </thead>
-              <tbody id="tblAll"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- Tab 3: Calculator -->
-      <section class="tab-sec" id="sec-calc">
-        <div class="card-box">
-          <h3 style="margin-bottom:12px;">🧮 হিসাব ক্যালকুলেটর</h3>
-          <div class="calc-panel">
-            <div class="calc-disp" id="calcDisp">0</div>
-            <div class="calc-grid">
-              <button class="c-key cl" onclick="cClr()">C</button>
-              <button class="c-key op" onclick="cAdd('/')">÷</button>
-              <button class="c-key op" onclick="cAdd('*')">×</button>
-              <button class="c-key op" onclick="cBack()">⌫</button>
-              <button class="c-key" onclick="cAdd('7')">7</button>
-              <button class="c-key" onclick="cAdd('8')">8</button>
-              <button class="c-key" onclick="cAdd('9')">9</button>
-              <button class="c-key op" onclick="cAdd('-')">−</button>
-              <button class="c-key" onclick="cAdd('4')">4</button>
-              <button class="c-key" onclick="cAdd('5')">5</button>
-              <button class="c-key" onclick="cAdd('6')">6</button>
-              <button class="c-key op" onclick="cAdd('+')">+</button>
-              <button class="c-key" onclick="cAdd('1')">1</button>
-              <button class="c-key" onclick="cAdd('2')">2</button>
-              <button class="c-key" onclick="cAdd('3')">3</button>
-              <button class="c-key eq" onclick="cEq()">=</button>
-              <button class="c-key" style="grid-column:span 2;" onclick="cAdd('0')">0</button>
-              <button class="c-key" onclick="cAdd('.')">.</button>
-              <button class="c-key op" onclick="cAdd('%')">%</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Tab 4: Methods -->
-      <section class="tab-sec" id="sec-methods">
-        <div class="card-box">
-          <h3 style="margin-bottom:12px;">নতুন পেমেন্ট মেথড যুক্ত করুন</h3>
-          <div class="grid-2">
-            <div class="inp-group"><label>নাম (যেমন: bKash)</label><input id="mName" /></div>
-            <div class="inp-group"><label>লোগো URL</label><input id="mLogo" /></div>
-            <div class="inp-group"><label>নম্বর / Pay ID</label><input id="mNumber" /></div>
-            <div class="inp-group"><label>টাইপ (Send Money)</label><input id="mType" value="Send Money" /></div>
-            <div class="inp-group"><label>App URL (bkash://)</label><input id="mApp" value="bkash://" /></div>
-          </div>
-          <button class="btn" style="background:var(--primary);color:#fff;" onclick="addMethod()">মেথড সেভ করুন</button>
-        </div>
-        <div class="card-box">
-          <h3 style="margin-bottom:10px;">মেথড তালিকা</h3>
-          <div id="mListBox"></div>
-        </div>
-      </section>
-
-      <!-- Tab 5: Settings -->
-      <section class="tab-sec" id="sec-settings">
-        <div class="card-box">
-          <h3 style="margin-bottom:12px;">⚙️ সেটিংস ও টেলিগ্রাম অ্যাকাউন্ট</h3>
-          <div class="grid-2">
-            <div class="inp-group"><label>সাইটের নাম</label><input id="sTitle" /></div>
-            <div class="inp-group"><label>Min Amount</label><input type="number" id="sMin" /></div>
-            <div class="inp-group"><label>Max Amount</label><input type="number" id="sMax" /></div>
-            <div class="inp-group"><label>Charge (%)</label><input type="number" step="any" id="sCharge" /></div>
-            <div class="inp-group" style="grid-column:span 2;">
-              <label>টেলিগ্রাম অ্যাকাউন্ট লিংক (Contact Us বাটনে কাজ করবে)</label>
-              <input id="sTg" placeholder="https://t.me/ashraf_developer" />
-            </div>
-          </div>
-          <button class="btn" style="background:var(--success);color:#fff;" onclick="saveCfg()">সেটিংস সেভ করুন</button>
-        </div>
-      </section>
-    </main>
+  <!-- 3. Payment Submissions -->
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="border:none; margin:0;">৩. ক্লায়েন্ট পেমেন্ট তালিকা</h2>
+      <button class="btn btn-sm" onclick="loadAdminData()">রিফ্রেশ</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>সময়</th><th>মেথড</th><th>মোট টাকা</th><th>TrxID</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr>
+        </thead>
+        <tbody id="subsTableBody"></tbody>
+      </table>
+    </div>
   </div>
+</div>
 
-  <div class="approve-anim-popup" id="appPopup">
-    <span>🎉</span>
-    <span id="appPopupText">সুন্দরভাবে Approve হয়েছে!</span>
-  </div>
+<script>
+  // ⚠️ এখানে আপনার Google Apps Script Web App URL বসান
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyO75lS7wGoPhvGtJukTSNXgSlBMFDjBX97Ht8mFDhiZnhUSF0gm4lLU5v4wiWmytJp_w/exec";
+  let currentPin = "";
 
-  <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyScigHxVUeVn2C5E5GM2tySe8ESdo4Hkz85EL0QGWG6rQaQP7RP366dkh4za0W8kVA6w/exec"; // আপনার Google Apps Script Web App URL বসান
-    const PIN_STORAGE_KEY = "ashraf_admin_session_pin";
+  async function loadAdminData() {
+    const pin = document.getElementById("adminPinInput").value || currentPin;
+    if (!pin) return alert("পিন দিন!");
 
-    let pin = localStorage.getItem(PIN_STORAGE_KEY) || "";
-    let state = { settings: {}, methods: [], submissions: [] };
+    const res = await fetch(`${SCRIPT_URL}?action=getAdminData&pin=${encodeURIComponent(pin)}`);
+    const data = await res.json();
 
-    function triggerApproveAnim(msg) {
-      const el = document.getElementById("appPopup");
-      document.getElementById("appPopupText").textContent = msg;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2600);
+    if (data.status !== "success") {
+      alert(data.message || "লগইন ব্যর্থ হয়েছে!");
+      return;
     }
 
-    async function doLogin() {
-      const p = document.getElementById("pinField").value.trim();
-      const err = document.getElementById("loginErr");
-      if (!p) { err.textContent = "পিন দিন!"; return; }
-      pin = p;
-      const ok = await fetchAll();
-      if (ok) {
-        localStorage.setItem(PIN_STORAGE_KEY, pin);
-        document.getElementById("loginWrap").style.display = "none";
-        document.getElementById("adminApp").style.display = "flex";
-      } else {
-        pin = "";
-        err.textContent = "ভুল পিন অথবা সার্ভার সমস্যা!";
-      }
-    }
+    currentPin = pin;
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
 
-    function doLogout() {
-      localStorage.removeItem(PIN_STORAGE_KEY);
-      pin = "";
-      location.reload();
-    }
+    // Fill Settings
+    document.getElementById("setSiteTitle").value = data.settings.siteTitle || "";
+    document.getElementById("setMin").value = data.settings.minAmount || 10;
+    document.getElementById("setMax").value = data.settings.maxAmount || 50000;
+    document.getElementById("setCharge").value = data.settings.chargePercent || 0;
 
-    function openDrawer(v) {
-      document.getElementById("drawer").classList.toggle("open", v);
-      document.getElementById("drawerBg").classList.toggle("show", v);
-    }
-
-    function toggleDots(e) {
-      if (e) e.stopPropagation();
-      document.getElementById("dotMenu").classList.toggle("show");
-    }
-
-    document.addEventListener("click", () => document.getElementById("dotMenu")?.classList.remove("show"));
-
-    function goTab(t) {
-      document.querySelectorAll(".drawer-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
-      document.querySelectorAll(".tab-sec").forEach(s => s.classList.toggle("active", s.id === `sec-${t}`));
-      openDrawer(false);
-    }
-
-    function parseDt(str) {
-      if (!str) return null;
-      const parts = String(str).split(",")[0].trim().split("/");
-      if (parts.length === 3) return new Date(parseInt(parts[2], 10), parseInt(parts[1], 10) - 1, parseInt(parts[0], 10));
-      const d = new Date(str);
-      return isNaN(d.getTime()) ? null : d;
-    }
-
-    function pickRange(r) {
-      ["all", "today", "week", "month", "year"].forEach(k => {
-        document.getElementById(`r-${k}`)?.classList.toggle("active", k === r);
-      });
-      const now = new Date();
-      const p = n => String(n).padStart(2, "0");
-      const f = d => `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-
-      if (r === "today") {
-        document.getElementById("dFrom").value = f(now);
-        document.getElementById("dTo").value = f(now);
-      } else if (r === "week") {
-        const w = new Date(now); w.setDate(now.getDate() - 6);
-        document.getElementById("dFrom").value = f(w); document.getElementById("dTo").value = f(now);
-      } else if (r === "month") {
-        document.getElementById("dFrom").value = f(new Date(now.getFullYear(), now.getMonth(), 1));
-        document.getElementById("dTo").value = f(now);
-      } else if (r === "year") {
-        document.getElementById("dFrom").value = f(new Date(now.getFullYear(), 0, 1));
-        document.getElementById("dTo").value = f(now);
-      } else {
-        document.getElementById("dFrom").value = ""; document.getElementById("dTo").value = "";
-      }
-      renderDashboard();
-    }
-
-    function renderDashboard() {
-      const subs = state.submissions || [];
-      const now = new Date();
-      const day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const wk0 = new Date(now); wk0.setDate(now.getDate() - 6); wk0.setHours(0, 0, 0, 0);
-      const mo0 = new Date(now.getFullYear(), now.getMonth(), 1);
-      const yr0 = new Date(now.getFullYear(), 0, 1);
-
-      let tSum = 0, wSum = 0, mSum = 0, ySum = 0, rSum = 0;
-
-      const df = document.getElementById("dFrom").value ? new Date(document.getElementById("dFrom").value + "T00:00:00") : null;
-      const dt = document.getElementById("dTo").value ? new Date(document.getElementById("dTo").value + "T23:59:59") : null;
-
-      subs.forEach(item => {
-        const amt = parseFloat(item.totalAmount) || 0;
-        const ok = item.status === "Verified" || item.status === "Approved";
-        const d = parseDt(item.time);
-        if (ok && d) {
-          if (d >= day0) tSum += amt;
-          if (d >= wk0) wSum += amt;
-          if (d >= mo0) mSum += amt;
-          if (d >= yr0) ySum += amt;
-          if ((!df || d >= df) && (!dt || d <= dt)) rSum += amt;
-        }
-      });
-
-      document.getElementById("sToday").textContent = `৳${tSum.toFixed(0)}`;
-      document.getElementById("sWeek").textContent = `৳${wSum.toFixed(0)}`;
-      document.getElementById("sMonth").textContent = `৳${mSum.toFixed(0)}`;
-      document.getElementById("sYear").textContent = `৳${ySum.toFixed(0)}`;
-      document.getElementById("sRange").textContent = `৳${rSum.toFixed(0)}`;
-
-      const filtered = subs.filter(item => {
-        const d = parseDt(item.time);
-        if (!d) return true;
-        return (!df || d >= df) && (!dt || d <= dt);
-      });
-
-      const mkRows = arr => arr.map(r => `
+    // Fill Methods Table
+    const mBody = document.getElementById("methodsTableBody");
+    mBody.innerHTML = "";
+    data.methods.forEach(m => {
+      mBody.innerHTML += `
         <tr>
-          <td>${r.id}</td>
-          <td>${r.time}</td>
-          <td>${r.method}</td>
-          <td><strong>৳${r.totalAmount}</strong></td>
-          <td><code>${r.trxId}</code></td>
-          <td><span class="pill-status st-${r.status}">${r.status}</span></td>
+          <td><img src="${m.logo}" height="28"></td>
+          <td><b>${m.name}</b></td>
+          <td>${m.number}</td>
+          <td>${m.type}</td>
           <td>
-            <div class="act-group">
-              <button class="btn b-app" onclick="setSubStatus('${r.id}','Approved')">Approve</button>
-              <button class="btn b-rej" onclick="setSubStatus('${r.id}','Rejected')">Reject</button>
-              <button class="btn b-del" onclick="delSub('${r.id}')">Delete</button>
-            </div>
+            <button class="btn btn-sm" onclick='editMethod(${JSON.stringify(m)})'>এডিট</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteMethod('${m.id}')">ডিলিট</button>
           </td>
-        </tr>
-      `).join("") || `<tr><td colspan="7" style="text-align:center;color:#64748b;">কোনো ডাটা নেই</td></tr>`;
+        </tr>`;
+    });
 
-      document.getElementById("tblRecent").innerHTML = mkRows(filtered.slice(0, 15));
-      document.getElementById("tblAll").innerHTML = mkRows(filtered);
-    }
+    // Fill Submissions Table
+    const sBody = document.getElementById("subsTableBody");
+    sBody.innerHTML = "";
+    data.submissions.forEach(s => {
+      sBody.innerHTML += `
+        <tr>
+          <td>${s.time}</td>
+          <td>${s.method}</td>
+          <td>৳${s.totalAmount}</td>
+          <td><b>${s.trxId}</b></td>
+          <td><span class="badge badge-${s.status}">${s.status}</span></td>
+          <td>
+            <button class="btn btn-sm" onclick="updateSubStatus('${s.id}', 'Verified')">Approve</button>
+            <button class="btn btn-sm btn-danger" onclick="updateSubStatus('${s.id}', 'Rejected')">Reject</button>
+          </td>
+        </tr>`;
+    });
+  }
 
-    async function setSubStatus(id, status) {
-      const res = await fetch(WEB_APP_URL, {
-        method: "POST",
-        body: JSON.stringify({ action: "updateSubmission", pin, id, status })
-      });
-      const d = await res.json();
-      if (d.status === "success") {
-        if (status === "Approved") triggerApproveAnim(`সাবমিশন (${id}) সুন্দরভাবে Approve হয়েছে!`);
-        await fetchAll();
-      }
-    }
+  async function saveSettings() {
+    const payload = {
+      action: "saveSettings",
+      pin: currentPin,
+      siteTitle: document.getElementById("setSiteTitle").value,
+      minAmount: document.getElementById("setMin").value,
+      maxAmount: document.getElementById("setMax").value,
+      chargePercent: document.getElementById("setCharge").value
+    };
+    const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
+    const data = await res.json();
+    alert(data.message);
+  }
 
-    async function delSub(id) {
-      if (!confirm("ডিলিট করতে চান?")) return;
-      const res = await fetch(WEB_APP_URL, {
-        method: "POST",
-        body: JSON.stringify({ action: "deleteSubmission", pin, id })
-      });
-      const d = await res.json();
-      if (d.status === "success") await fetchAll();
-    }
+  function editMethod(m) {
+    document.getElementById("editMethodId").value = m.id;
+    document.getElementById("mName").value = m.name;
+    document.getElementById("mLogo").value = m.logo;
+    document.getElementById("mNumber").value = m.number;
+    document.getElementById("mType").value = m.type;
+    document.getElementById("mAppUrl").value = m.appUrl || "";
+  }
 
-    async function saveCfg() {
-      const res = await fetch(WEB_APP_URL, {
-        method: "POST",
-        body: JSON.stringify({
-          action: "saveSettings",
-          pin,
-          siteTitle: document.getElementById("sTitle").value.trim(),
-          minAmount: document.getElementById("sMin").value,
-          maxAmount: document.getElementById("sMax").value,
-          chargePercent: document.getElementById("sCharge").value,
-          telegramLink: document.getElementById("sTg").value.trim()
-        })
-      });
-      const d = await res.json();
-      alert(d.message || "Saved!");
-      await fetchAll();
-    }
+  function clearMethodForm() {
+    document.getElementById("editMethodId").value = "";
+    document.getElementById("mName").value = "";
+    document.getElementById("mLogo").value = "";
+    document.getElementById("mNumber").value = "";
+    document.getElementById("mAppUrl").value = "";
+  }
 
-    async function addMethod() {
-      const name = document.getElementById("mName").value.trim();
-      const number = document.getElementById("mNumber").value.trim();
-      if (!name || !number) return alert("নাম ও নম্বর দিন!");
-      const res = await fetch(WEB_APP_URL, {
-        method: "POST",
-        body: JSON.stringify({
-          action: "saveMethod",
-          pin,
-          name,
-          logo: document.getElementById("mLogo").value.trim(),
-          number,
-          type: document.getElementById("mType").value.trim(),
-          appUrl: document.getElementById("mApp").value.trim()
-        })
-      });
-      const d = await res.json();
-      alert(d.message || "Saved!");
-      await fetchAll();
-    }
+  async function saveMethod() {
+    const payload = {
+      action: "saveMethod",
+      pin: currentPin,
+      id: document.getElementById("editMethodId").value,
+      name: document.getElementById("mName").value,
+      logo: document.getElementById("mLogo").value,
+      number: document.getElementById("mNumber").value,
+      type: document.getElementById("mType").value,
+      appUrl: document.getElementById("mAppUrl").value
+    };
+    if (!payload.name || !payload.number) return alert("নাম ও নম্বর আবশ্যক!");
+    const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
+    const data = await res.json();
+    alert(data.message);
+    clearMethodForm();
+    loadAdminData();
+  }
 
-    async function delMethod(id) {
-      await fetch(WEB_APP_URL, {
-        method: "POST",
-        body: JSON.stringify({ action: "deleteMethod", pin, id })
-      });
-      await fetchAll();
-    }
+  async function deleteMethod(id) {
+    if (!confirm("আপনি কি নিশ্চিত এই মেথডটি ডিলিট করবেন?")) return;
+    const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "deleteMethod", pin: currentPin, id }) });
+    const data = await res.json();
+    alert(data.message);
+    loadAdminData();
+  }
 
-    function renderMethodsBox() {
-      document.getElementById("mListBox").innerHTML = (state.methods || []).map(m => `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #e2e8f0;">
-          <div><strong>${m.name}</strong> — ${m.number} (${m.type})</div>
-          <button class="btn b-del" onclick="delMethod('${m.id}')">Delete</button>
-        </div>
-      `).join("") || "<p>কোনো মেথড নেই</p>";
-    }
-
-    function fillCfgInputs() {
-      const s = state.settings || {};
-      document.getElementById("sTitle").value = s.siteTitle || "";
-      document.getElementById("sMin").value = s.minAmount ?? 10;
-      document.getElementById("sMax").value = s.maxAmount ?? 50000;
-      document.getElementById("sCharge").value = s.chargePercent ?? 0;
-      document.getElementById("sTg").value = s.telegramLink || "https://t.me/ashraf_developer";
-    }
-
-    async function fetchAll() {
-      if (!WEB_APP_URL || WEB_APP_URL === "https://script.google.com/macros/s/AKfycbyScigHxVUeVn2C5E5GM2tySe8ESdo4Hkz85EL0QGWG6rQaQP7RP366dkh4za0W8kVA6w/exec") return false;
-      try {
-        const res = await fetch(`${WEB_APP_URL}?action=getAdminData&pin=${encodeURIComponent(pin)}`);
-        const d = await res.json();
-        if (d.status !== "success") return false;
-        state = d;
-        fillCfgInputs();
-        renderMethodsBox();
-        renderDashboard();
-        return true;
-      } catch (_) {
-        return false;
-      }
-    }
-
-    let cExpr = "";
-    function cAdd(v) { cExpr += v; document.getElementById("calcDisp").textContent = cExpr || "0"; }
-    function cClr() { cExpr = ""; document.getElementById("calcDisp").textContent = "0"; }
-    function cBack() { cExpr = cExpr.slice(0, -1); document.getElementById("calcDisp").textContent = cExpr || "0"; }
-    function cEq() {
-      try {
-        const val = Function(`"use strict";return (${cExpr.replace(/%/g, "*0.01")})`)();
-        cExpr = String(Number.isFinite(val) ? Number(val.toFixed(6)) : "Error");
-      } catch (_) { cExpr = "Error"; }
-      document.getElementById("calcDisp").textContent = cExpr;
-    }
-
-    if (pin) {
-      document.getElementById("loginWrap").style.display = "none";
-      document.getElementById("adminApp").style.display = "flex";
-      fetchAll().then(ok => {
-        if (!ok) {
-          localStorage.removeItem(PIN_STORAGE_KEY);
-          location.reload();
-        }
-      });
-    }
-  </script>
+  async function updateSubStatus(id, status) {
+    const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "updateSubmission", pin: currentPin, id, status }) });
+    const data = await res.json();
+    alert(data.message);
+    loadAdminData();
+  }
+</script>
 </body>
 </html>
